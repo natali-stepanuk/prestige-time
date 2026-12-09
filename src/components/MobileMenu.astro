@@ -1,0 +1,49 @@
+---
+// Мобільне меню (04-tokens.md, 9.5). Рух — M13 (styles/motion.css).
+import Button from './Button.astro';
+import Brands from './Brands.astro';
+import IconButton from './IconButton.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import { useTranslations } from '../i18n/index.js';
+const { lang, route = '/', links, current, preview = false } = Astro.props;
+const t = useTranslations(lang);
+const Tag = preview ? 'div' : 'dialog';
+---
+<Tag class:list={['menu', preview && 'is-preview']} data-menu={preview ? undefined : ''} aria-label={preview ? undefined : t('common.mainNav')}>
+  <div class="menu-top container">
+    <Logo />
+    <IconButton icon="close" label={t('common.menu.close')} data-menu-close />
+  </div>
+  <nav class="container menu-nav" aria-label={t('common.mainNav')}>
+    <ul>
+      {links.map(([key, href]) => (
+        <li><a class="nav-link text-h3" href={href} aria-current={current === key ? (key === 'collection' ? 'page' : 'true') : undefined}><span><Brands lang={lang} text={t(`common.nav.${key}`)} /></span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="container menu-bottom">
+    <Button block data-consult={preview ? undefined : ''} data-from-menu aria-haspopup="dialog">{t('common.consultation')}</Button>
+    <LangSwitch lang={lang} route={route} />
+  </div>
+</Tag>
+<style>
+  .menu { flex-direction: column; gap: var(--space-6); background: var(--canvas); color: var(--ink); }
+  dialog.menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 0 max(var(--space-5), env(safe-area-inset-bottom));
+    border: 0;
+    overflow-y: auto;
+  }
+  .menu[open], .menu.is-preview { display: flex; }
+  .menu.is-preview { min-height: 36rem; padding-bottom: var(--space-5); border: var(--border-hairline); }
+  .menu-top { display: flex; flex: none; align-items: center; justify-content: space-between; min-height: var(--header-height); }
+  .menu-nav ul { display: flex; flex-direction: column; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+  /* Довгий пункт переноситься, лише якщо не вміщується (збільшені інтервали тексту). */
+  .menu-nav .nav-link { max-width: 100%; white-space: normal; }
+  .menu-bottom { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); margin-top: auto; }
+</style>

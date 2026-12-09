@@ -1,0 +1,49 @@
+---
+// ЛОКАЛЬНИЙ перегляд головної на телефоні та планшеті (лише `npm run dev`).
+// Справжня сторінка у вікнах заданої ширини; сайт не змінюється.
+const screens = [
+  ['Телефон 375 × 812', 375, 812],
+  ['Телефон 320 × 700', 320, 700],
+  ['Планшет 768 × 1024', 768, 1024],
+];
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Перегляд на телефоні й планшеті (локальний)</title>
+  </head>
+  <body>
+    <p>Прокручуйте всередині кожного вікна. Меню, фільтр і форма працюють. Лише локально.</p>
+    <div class="row">
+      {screens.map(([name, width, height]) => (
+        <figure>
+          <figcaption>{name}</figcaption>
+          <iframe src="/" title={name} width={width} height={height}></iframe>
+        </figure>
+      ))}
+    </div>
+    <script is:inline>
+      // Ховаємо смугу прокручування, щоб ширина сторінки дорівнювала ширині пристрою.
+      for (const frame of document.querySelectorAll('iframe')) {
+        const hide = () => {
+          const style = frame.contentDocument.createElement('style');
+          style.textContent = 'html{scrollbar-width:none}';
+          frame.contentDocument.head.append(style);
+        };
+        frame.addEventListener('load', hide);
+        if (frame.contentDocument?.readyState === 'complete') hide();
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body { margin: 0; padding: 16px; background: #3a3a3a; color: #fff; font: 14px system-ui, sans-serif; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 8px; }
+  iframe { display: block; border: 1px solid #999; background: #000; }
+</style>

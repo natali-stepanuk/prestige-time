@@ -1,0 +1,8 @@
+[
+  { "slug": "alba", "for": ["her"], "hotspots": { "crystal": [37, 30], "crown": [80, 46], "strap": [40, 82] } },
+  { "slug": "meridian", "for": ["him"], "hotspots": { "crystal": [43, 35], "crown": [75, 46], "strap": [47, 78] } },
+  { "slug": "aurea", "for": ["him", "her"], "hotspots": { "crystal": [34, 33], "crown": [78, 47], "strap": [38, 82] } },
+  { "slug": "vesper", "for": ["her"], "hotspots": { "crystal": [45, 34], "crown": [69, 44], "strap": [43, 82] } },
+  { "slug": "nocturne", "for": ["him"], "hotspots": { "crystal": [39, 31], "crown": [82, 44], "strap": [42, 80] } },
+  { "slug": "equinox", "for": ["him", "her"], "bracelet": true, "hotspots": { "crystal": [36, 31], "crown": [82, 44], "strap": [50, 80] } }
+]

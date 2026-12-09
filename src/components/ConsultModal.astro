@@ -1,0 +1,47 @@
+---
+import ConsultPanel from './ConsultPanel.astro';
+const { lang } = Astro.props;
+---
+<dialog class="modal" aria-labelledby="consult-title" data-modal>
+  <ConsultPanel lang={lang} />
+</dialog>
+<script>
+  import '../scripts/consult.js';
+</script>
+<style is:global>
+  /* Смартфон: на весь екран, заголовок і кнопка закріплені. */
+  dialog.modal {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  dialog.modal[open] { display: flex; flex-direction: column; overflow: hidden; }
+  dialog.modal::backdrop { background: var(--overlay); }
+  dialog.modal .consult { flex: 1; }
+  dialog.modal .consult-body, dialog.modal .result { overflow-y: auto; overscroll-behavior: contain; }
+  dialog.modal .consult-body { flex: 1; min-height: 0; scroll-padding-block: var(--space-6); }
+  dialog.modal .consult-foot { padding-bottom: max(var(--space-5), env(safe-area-inset-bottom)); }
+
+  @media (min-width: 640px) {
+    dialog.modal {
+      width: 560px;
+      height: fit-content;
+      max-height: calc(100% - 2 * var(--space-6));
+      margin: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+    }
+  }
+  /* Низький екран: липкі частини прокручуються разом із вмістом. */
+  @media (max-height: 500px) {
+    dialog.modal[open] { overflow-y: auto; }
+    dialog.modal .consult, dialog.modal .consult form[data-view="form"] { flex: none; }
+    dialog.modal .consult-body { flex: none; overflow: visible; }
+  }
+</style>

@@ -1,0 +1,6 @@
+---
+import { useTranslations } from '../i18n/index.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<p class="badge text-overline" lang="en">{t('common.limited')}</p>

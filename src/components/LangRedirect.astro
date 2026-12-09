@@ -1,0 +1,19 @@
+---
+// Перенаправлення «/» → «/en/» за збереженим вибором (06-i18n-rules.md, 4.5).
+// Лише на українській головній. Вбудований у <head>, щоб спрацювати до показу сторінки.
+---
+<script is:inline>
+  (() => {
+    try {
+      // Лише чиста коренева адреса, без параметрів і якоря.
+      if (location.href !== location.origin + '/') return;
+      if (localStorage.getItem('pt-lang') !== 'en') return;
+      // Повернення кнопками «Назад / Вперед» і переходи в межах сайту не перенаправляємо.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+      if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+      location.replace('/en/');
+    } catch {
+      /* пам'ять недоступна: лишаємося на українській */
+    }
+  })();
+</script>

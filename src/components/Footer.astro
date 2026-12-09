@@ -1,0 +1,65 @@
+---
+// Футер (04-tokens.md, 9.4). Контакти демонстраційні й неклікабельні.
+import Brands from './Brands.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang, route = '/' } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  ['collection', path(lang, '/collection')],
+  ['why', `${path(lang, '/')}#why`],
+  ['contacts', `${path(lang, '/')}#contacts`],
+];
+const contacts = [
+  [t('contacts.phoneLabel'), t('contacts.phone')],
+  [t('contacts.telegramLabel'), t('contacts.telegram')],
+  [t('contacts.whatsappLabel'), t('contacts.phone')],
+  [t('contacts.viberLabel'), t('contacts.phone')],
+  [t('contacts.emailLabel'), t('contacts.email')],
+];
+---
+<footer class="site-footer">
+  <div class="container columns">
+    <div class="brand">
+      <a href={path(lang, '/')} aria-label={t('common.logoHome')}><Logo variant="stacked" /></a>
+      <p class="slogan text-quote" lang="en">{t('common.slogan')}</p>
+      <p class="muted text-body-sm">{t('common.footer.line')}</p>
+    </div>
+    <nav aria-label={t('common.footerNav')}>
+      <ul>
+        {links.map(([key, href]) => <li><a class="nav-link text-label" href={href}><span><Brands lang={lang} text={t(`common.nav.${key}`)} /></span></a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <dl class="text-body-sm">
+        {contacts.map(([label, value]) => (
+          <div><dt class="text-caption">{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <p class="text-caption">{t('contacts.note')}</p>
+    </div>
+    <div class="legal">
+      <LangSwitch lang={lang} route={route} />
+      <p class="muted text-body-sm">{t('common.footer.note')}</p>
+      <p class="muted text-body-sm">{t('common.footer.privacy')}</p>
+      <p class="text-caption"><Brands lang={lang} text={t('common.footer.copyright')} /></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { padding-block: var(--section-gap) var(--section-inner-gap); border-top: var(--border-hairline); background: var(--surface); }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-inner-gap) var(--grid-gap); }
+  .columns > * { min-width: 0; }
+  p, ul, dl, dd { margin: 0; }
+  ul { display: flex; flex-direction: column; align-items: flex-start; gap: var(--control-gap); padding: 0; list-style: none; }
+  .brand, .legal { display: flex; flex-direction: column; align-items: flex-start; gap: var(--stack-gap); }
+  /* Слоган у футері: text-quote зменшений до 20 / 28 (9.4). */
+  .slogan { font-size: 1.25rem; line-height: 1.75rem; }
+  .muted { color: var(--ink-muted); }
+  dl { display: flex; flex-direction: column; gap: var(--control-gap); margin-bottom: var(--stack-gap); }
+  dd { overflow-wrap: anywhere; color: var(--ink-muted); }
+  @media (min-width: 640px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .columns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

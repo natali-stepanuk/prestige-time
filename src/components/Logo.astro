@@ -1,0 +1,19 @@
+---
+// Затверджені файли brand/logo без змін; назву дає посилання або прихований текст.
+import horizontal from '../../brand/logo/prestige-time-horizontal.svg?raw';
+import stacked from '../../brand/logo/prestige-time-stacked.svg?raw';
+const { variant = 'horizontal' } = Astro.props;
+const svg = (variant === 'stacked' ? stacked : horizontal)
+  .replace(/<title[\s\S]*?<\/title>/, '')
+  .replace(/\s(role|aria-labelledby)="[^"]*"/g, '')
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+<span class:list={['logo', `logo-${variant}`]} set:html={svg} />
+<style is:global>
+  .logo { display: block; }
+  .logo svg { display: block; width: 100%; height: auto; }
+  /* Мінімум: горизонтальний 180 px, стек 200 px (03-brand-guidelines.md, 4). */
+  .logo-horizontal { width: 180px; }
+  .logo-stacked { width: 200px; }
+  @media (min-width: 1024px) { .logo-horizontal { width: 200px; } }
+</style>

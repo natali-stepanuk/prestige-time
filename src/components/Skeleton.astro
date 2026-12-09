@@ -1,0 +1,8 @@
+---
+// 04-tokens.md, 9.8: без мерехтіння.
+const { ratio = '4 / 5' } = Astro.props;
+---
+<span class="skeleton" style={`aspect-ratio: ${ratio}`} aria-hidden="true"></span>
+<style is:global>
+  .skeleton { display: block; width: 100%; background: var(--surface-raised); }
+</style>

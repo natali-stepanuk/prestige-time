@@ -1,0 +1,106 @@
+---
+// Картка моделі (04-tokens.md, 9.1): дві окремі дії, сама картка не інтерактивна.
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import Picture from './Picture.astro';
+import Skeleton from './Skeleton.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path, picture } from '../lib/site.js';
+const { lang, model, state, loading = false, broken = false, idPrefix = 'card', eager = false, detailsState, heading: Heading = 'h3' } = Astro.props;
+const t = useTranslations(lang);
+const { slug } = model;
+const nameId = `${idPrefix}-${slug}-name`;
+// Meridian у кадрі менший за сусідів, у картці його збільшено (стилі нижче), тож і файл більший.
+const sizes = slug === 'meridian'
+  ? '(min-width: 1024px) 390px, (min-width: 640px) 52vw, 104vw'
+  : '(min-width: 1024px) 340px, (min-width: 640px) 45vw, 90vw';
+const hand = picture(`${slug}-hand`);
+---
+<article class="card" data-state={state} data-model-card data-slug={slug} data-for={model.for.join(' ')} aria-labelledby={nameId}>
+  <div class="card-media" data-hover-avif={hand.avif} data-hover-webp={hand.webp} data-hover-src={hand.src} data-hover-sizes={sizes}>
+    {loading
+      ? <Skeleton ratio="4 / 5" />
+      : <Picture id={`${slug}-main`} alt={t(`alt.${slug}-main`)} sizes={sizes} eager={eager} broken={broken} />}
+    {state === 'hover' && <span class="card-second"><Picture id={`${slug}-hand`} alt="" sizes={sizes} /></span>}
+  </div>
+  <div class="card-body">
+    <Badge lang={lang} />
+    <Heading class="card-name text-h4" id={nameId} lang="en">{t(`models.${slug}.name`)}</Heading>
+    <p class="card-specs text-body-sm">{t(`models.${slug}.card`)}</p>
+    <p class="text-caption">{t('common.series')}</p>
+    <div class="card-actions">
+      <Button variant="ghost" data-state={detailsState} href={path(lang, `/collection/${slug}`)} aria-describedby={nameId}>{t('common.discover')}</Button>
+      <Button variant="secondary" data-consult data-model={slug} aria-haspopup="dialog" aria-describedby={nameId}>{t('common.consultation')}</Button>
+    </div>
+  </div>
+</article>
+<script>
+  import '../scripts/card.js';
+</script>
+<style is:global>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    border: var(--border-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .card-media { position: relative; }
+  .card-media .picture, .card-media .skeleton { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  /* Годинник Meridian на фото займає ≈ 85 % висоти кадру, сусідні ≈ 97–100 %. Рівномірне
+     збільшення лише головного фото картки; ремінець лишається в межах рамки (≈ 1–99 %). */
+  .card[data-slug="meridian"] .card-media > .picture img { transform: scale(1.15); transform-origin: 50% 45%; }
+  .card-second { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .card-second .picture { height: 100%; }
+  .card-body { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); padding: var(--card-padding); }
+  .card-body > * { margin: 0; }
+  .card-name, .card-specs { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  .card-specs { color: var(--ink-muted); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: var(--control-gap); margin-top: auto; padding-top: var(--space-2); }
+  .card-actions .btn { flex: 1 1 auto; }
+
+  /* Компактна картка на десктопі (варіант C, 2026-11-29): рамка фото на 25 % нижча (16:15),
+     кадр 4:5 цілий по центру на canvas, без обрізання; менші відступи в тексті. */
+  @media (min-width: 1024px) {
+    .card-media > .picture, .card-media > .skeleton { aspect-ratio: 16 / 15 !important; }
+    .card-media > .picture { background: var(--canvas); }
+    .card-media > .picture picture { display: flex; justify-content: center; }
+    .card-media > .picture img { flex: none; width: auto; aspect-ratio: 4 / 5; }
+    .card-body { gap: var(--space-1); padding-block: var(--space-4); }
+    .card-actions { padding-top: var(--space-1); }
+  }
+
+  /* Тінь проявляється прозорістю окремого шару (07-motion.md, А-10). */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card-hover);
+    opacity: 0;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover { border-color: var(--line-control); }
+    .card:hover::before, .card:hover .card-second.is-ready { opacity: 1; }
+  }
+  .card[data-state="hover"] { border-color: var(--line-control); }
+  .card[data-state="hover"]::before, .card[data-state="hover"] .card-second { opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: transform var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard); }
+    .card::before { transition: opacity var(--duration-base) var(--ease-standard); }
+    .card-second { transition: opacity var(--duration-slow) var(--ease-standard); }
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover { transform: translateY(calc(-1 * var(--space-1))); }
+    }
+    .card[data-state="hover"] { transform: translateY(calc(-1 * var(--space-1))); }
+  }
+  /* Reduced motion: без підняття й другого фото, лише контур (9.1). */
+  @media (prefers-reduced-motion: reduce) {
+    .card .card-second, .card::before { display: none; }
+  }
+</style>

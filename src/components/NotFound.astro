@@ -1,0 +1,22 @@
+---
+// Сторінка 404 (02-wireframes.md, 5): шапка, блок, футер.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConsultModal from './ConsultModal.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import NotFoundBlock from './NotFoundBlock.astro';
+import { useTranslations } from '../i18n/index.js';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// Перемикач веде на 404 іншою мовою; точна недійсна адреса — на 8.6 (06-i18n-rules.md, №13).
+const route = '/404';
+---
+<BaseLayout lang={lang} title={t('meta.notFound.title')} noindex>
+  <Header slot="header" lang={lang} route={route} />
+  <NotFoundBlock lang={lang} />
+  <Fragment slot="after">
+    <Footer lang={lang} route={route} />
+    <ConsultModal lang={lang} />
+  </Fragment>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+// 04-tokens.md, 9.8; 07-responsive.md, 5.3.
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang, heading = 'h1' } = Astro.props;
+const t = useTranslations(lang);
+const Heading = heading;
+---
+<div class="container not-found">
+  <Logo variant="stacked" />
+  <Heading class="text-h1">{t('notFound.title')}</Heading>
+  <p class="text-body">{t('notFound.text')}</p>
+  <div class="actions">
+    <Button href={path(lang, '/')}>{t('notFound.home')}</Button>
+    <Button variant="secondary" href={path(lang, '/collection')}>{t('notFound.collection')}</Button>
+  </div>
+</div>
+<style>
+  .not-found { display: flex; flex-direction: column; align-items: center; gap: var(--stack-gap); padding-block: var(--section-gap); text-align: center; }
+  p, .text-h1 { margin: 0; max-width: var(--measure); }
+  .actions { display: flex; flex-direction: column; align-self: stretch; gap: var(--control-gap); }
+  @media (min-width: 640px) { .actions { flex-direction: row; align-self: center; } }
+</style>

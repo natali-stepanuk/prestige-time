@@ -1,0 +1,473 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "brand": "Prestige Time",
+    "nav": {
+      "collection": "Collection",
+      "why": "Why Prestige Time",
+      "contacts": "Contact"
+    },
+    "mainNav": "Main navigation",
+    "footerNav": "Footer navigation",
+    "logoHome": "Prestige Time — home",
+    "consultation": "Consultation",
+    "discover": "Discover",
+    "menu": {
+      "open": "Open menu",
+      "close": "Close menu"
+    },
+    "lang": {
+      "group": "Site language",
+      "ukShort": "UA",
+      "enShort": "EN",
+      "ukName": "UA — Українська",
+      "enName": "EN — English"
+    },
+    "limited": "Limited",
+    "series": "Limited edition of 100 pieces",
+    "slogan": "Time worth keeping.",
+    "footer": {
+      "line": "Six watches. Six moments of light.",
+      "note": "Demo project. Fictional brand. Requests are not sent. Images were created with AI.",
+      "privacy": "This site does not collect or send any information you enter.",
+      "copyright": "© Prestige Time, an educational project"
+    }
+  },
+  "contacts": {
+    "title": "Contact",
+    "phoneLabel": "Phone",
+    "phone": "+380 00 000 00 00",
+    "telegramLabel": "Telegram",
+    "telegram": "@prestigetime_demo",
+    "whatsappLabel": "WhatsApp",
+    "viberLabel": "Viber",
+    "emailLabel": "Email",
+    "email": "hello@prestigetime.example",
+    "note": "These contact details are for demonstration only and do not work.",
+    "intro": "Choose the way that suits you best.",
+    "hoursLabel": "Hours",
+    "hours": "Mon–Fri, 10:00–19:00"
+  },
+  "home": {
+    "hero": {
+      "overline": "The Six Hours",
+      "title": "Time worth keeping.",
+      "subtitle": "Moments worth holding on to.",
+      "explore": "Explore the collection",
+      "trust": "Originality · Warranty · Limited edition"
+    },
+    "showcase": {
+      "title": "The Six Hours Collection",
+      "description": "Six models. Six expressions of time. Each has a character of its own, inspired by light and the way it changes.",
+      "prev": "Previous model",
+      "next": "Next model",
+      "all": "View all models",
+      "thumb": "Show model {name}",
+      "announce": "{name}: {specs}"
+    },
+    "why": {
+      "title": "Why Prestige Time",
+      "intro": "Six models, united by attention to detail, purity of form and the character of each moment.",
+      "movement": {
+        "title": "Movement",
+        "text": "Automatic movements and a hand-wound movement. A power reserve of 40 to 60 hours."
+      },
+      "design": {
+        "title": "Design",
+        "text": "Two hands, understated hour markers and clean lines."
+      },
+      "materials": {
+        "title": "Materials",
+        "text": "18K gold, 316L steel, leather and rubber. Sapphire crystal with an anti-reflective coating."
+      },
+      "exclusive": {
+        "title": "Exclusivity",
+        "text": "Each model comes in a limited edition of 100 pieces."
+      }
+    },
+    "trust": {
+      "originality": {
+        "title": "Originality",
+        "text": "The original design of The Six Hours collection."
+      },
+      "warranty": {
+        "title": "Warranty",
+        "text": "Warranty terms are explained during your consultation."
+      },
+      "service": {
+        "title": "Service",
+        "text": "We will talk you through care and servicing in person."
+      }
+    },
+    "emotion": {
+      "title": "Elegance that needs no words.",
+      "text": "The warmth of gold. The texture of leather. Form and light in harmony. Details that bring out your individuality."
+    },
+    "steps": {
+      "title": "How a consultation works",
+      "one": {
+        "title": "You send a request.",
+        "text": "Your name, preferred way to reach you and a model, if you have one in mind."
+      },
+      "two": {
+        "title": "We get in touch.",
+        "text": "In the way you choose."
+      },
+      "three": {
+        "title": "We choose together.",
+        "text": "We introduce the models, answer your questions and discuss pricing."
+      }
+    }
+  },
+  "filter": {
+    "label": "Designed for",
+    "all": "All",
+    "him": "For Him",
+    "her": "For Her",
+    "count": {
+      "one": "Showing {n} model",
+      "other": "Showing {n} models"
+    },
+    "empty": "There are no models here yet.",
+    "showAll": "Show all"
+  },
+  "model": {
+    "cta": "Book a consultation",
+    "caseLabel": "Case and size",
+    "powerLabel": "Movement and power reserve",
+    "waterLabel": "Water resistance",
+    "thumb": "Show: {name}, {view}",
+    "views": {
+      "main": "full view",
+      "hand": "on the wrist",
+      "d1": "dial",
+      "d2": "crown",
+      "d3": "strap",
+      "bracelet": "bracelet"
+    },
+    "detailNames": {
+      "crystal": "Crystal",
+      "crown": "Crown",
+      "strap": "Strap",
+      "bracelet": "Bracelet"
+    },
+    "hotspots": {
+      "crystal": "Sapphire crystal",
+      "crown": "Crown",
+      "strap": "Strap",
+      "bracelet": "Bracelet"
+    },
+    "zoom": {
+      "open": "Enlarge photo",
+      "hintMouse": "Move your cursor to explore.",
+      "hintTouch": "Pinch or double-tap to zoom.",
+      "hintKeyboard": "Arrow keys to move, + and − to zoom, Esc to close.",
+      "in": "Zoom in",
+      "out": "Zoom out",
+      "close": "Close enlarged view",
+      "loading": "Loading the high-resolution photo…",
+      "error": "The high-resolution photo could not be loaded. Showing the standard version.",
+      "unavailable": "This photo is temporarily unavailable."
+    },
+    "breadcrumb": "You are here",
+    "priceNote": "Pricing is discussed during your consultation.",
+    "keyTitle": "Specifications",
+    "storyTitle": "The story",
+    "specsTitle": "Full specifications",
+    "trustTitle": "Our Commitments",
+    "relatedTitle": "Other models",
+    "allModels": "View all models",
+    "labels": {
+      "case": "Case and size",
+      "metal": "Metal",
+      "dial": "Dial",
+      "movement": "Movement and power reserve",
+      "water": "Water resistance",
+      "strap": "Strap",
+      "note": "Note"
+    }
+  },
+  "models": {
+    "alba": {
+      "name": "Alba",
+      "card": "36 mm · 18K gold · cream leather",
+      "moment": "Dawn",
+      "size": "36 mm",
+      "power": "40 hours",
+      "water": "30 m",
+      "description": "Satin champagne gold, delicate mother-of-pearl and cream leather.",
+      "crystal": "mother-of-pearl and fine hour markers beneath sapphire crystal.",
+      "crown": "slim, in the same gold.",
+      "strap": "cream leather with tonal stitching and a gold buckle.",
+      "story": "Inspired by the first light of dawn. A mother-of-pearl dial, slender gold hands and a pale strap create a sense of lightness and harmony.",
+      "specs": {
+        "case": "Rounded, slim, 36 mm",
+        "metal": "18K gold, satin finish",
+        "dial": "Cream mother-of-pearl, fine hour markers",
+        "movement": "Automatic, ultra-thin; 40 hours",
+        "water": "30 m",
+        "strap": "Light cream leather, 16 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 7.8 mm."
+      }
+    },
+    "meridian": {
+      "name": "Meridian",
+      "card": "40 mm · 316L steel · black leather",
+      "moment": "Noon",
+      "size": "40 mm",
+      "power": "42 hours",
+      "water": "50 m",
+      "description": "Brushed steel, a silver-toned dial and textured black leather.",
+      "crystal": "the rays of the sunray finish beneath it.",
+      "crown": "steel with a knurled edge.",
+      "strap": "textured black leather with a steel buckle.",
+      "story": "The clarity of midday light, made tangible. A sunray-brushed dial underlines the purity of form and the model's restrained character.",
+      "specs": {
+        "case": "Classic round, 40 mm",
+        "metal": "316L steel, brushed",
+        "dial": "Light silver tone, sunray finish, hour markers",
+        "movement": "Automatic; 42 hours",
+        "water": "50 m",
+        "strap": "Black textured leather, 20 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 10.2 mm."
+      }
+    },
+    "aurea": {
+      "name": "Aurea",
+      "card": "38 mm · 18K gold · cognac leather",
+      "moment": "Golden Hour",
+      "size": "38 mm",
+      "power": "40 hours",
+      "water": "30 m",
+      "description": "A matte gold case, a warm gradient dial and cognac-toned leather.",
+      "crystal": "a soft shift of colour from centre to edge beneath it.",
+      "crown": "matte gold to match the case.",
+      "strap": "richly grained cognac leather with a gold buckle.",
+      "story": "Inspired by the moment light turns to gold. The soft lines of the case and a warm palette capture the particular mood of the golden hour.",
+      "specs": {
+        "case": "Cushion-shaped, 38 mm",
+        "metal": "18K gold, matte",
+        "dial": "Champagne with a warm gradient, fine hour markers",
+        "movement": "Automatic; 40 hours",
+        "water": "30 m",
+        "strap": "Cognac leather, 19 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 10.0 mm."
+      }
+    },
+    "vesper": {
+      "name": "Vesper",
+      "card": "42 × 28 mm · 316L steel · burgundy leather",
+      "moment": "Evening",
+      "size": "42 × 28 mm",
+      "power": "42 hours",
+      "water": "30 m",
+      "description": "An elongated rectangular case, a deep burgundy dial and slender silver-toned hands.",
+      "crystal": "burgundy deepening towards the edges beneath it.",
+      "crown": "you wind the watch with it by hand.",
+      "strap": "dark burgundy leather with stitching and a silver-toned buckle.",
+      "story": "Inspired by the rich shades of evening. The geometry of the case and a rich burgundy tone create an expressive silhouette. Winding by hand turns your time with the watch into a personal ritual.",
+      "specs": {
+        "case": "Rectangular, elongated, 42 × 28 mm",
+        "metal": "316L steel, silver tone",
+        "dial": "Dark burgundy, fine hour markers",
+        "movement": "Hand-wound movement; 42 hours",
+        "water": "30 m",
+        "strap": "Dark burgundy leather, 18 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 8.4 mm."
+      }
+    },
+    "nocturne": {
+      "name": "Nocturne",
+      "card": "41 mm · black steel · rubber",
+      "moment": "Night",
+      "size": "41 mm",
+      "power": "60 hours",
+      "water": "100 m",
+      "description": "Deep black, gold accents and bold hands.",
+      "crystal": "gold hands and hour markers on black beneath it.",
+      "crown": "gold against the black case.",
+      "strap": "textured rubber with a gold-toned buckle.",
+      "story": "A contrast of light and dark. The black case, gold details and textured rubber strap shape a confident, restrained character.",
+      "specs": {
+        "case": "Round with pronounced lugs, 41 mm",
+        "metal": "316L steel, black coating, gold accents",
+        "dial": "Deep black, gold hour markers",
+        "movement": "Automatic; 60 hours",
+        "water": "100 m",
+        "strap": "Black textured rubber, 22 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 12.0 mm."
+      }
+    },
+    "equinox": {
+      "name": "Equinox",
+      "card": "39 mm · steel and gold · steel bracelet",
+      "moment": "Balance",
+      "size": "39 mm",
+      "power": "48 hours",
+      "water": "50 m",
+      "description": "Steel meets gold, light meets dark across the dial.",
+      "crystal": "the line between the two halves of the dial beneath it.",
+      "crown": "gold on a steel case.",
+      "strap": "brushed links and a folding clasp.",
+      "story": "Inspired by the balance of light and dark. A two-tone dial and a pairing of two metals express the harmony of opposites.",
+      "specs": {
+        "case": "Round, 39 mm",
+        "metal": "316L steel and 18K gold",
+        "dial": "Two-tone: a light half and a dark half",
+        "movement": "Automatic; 48 hours",
+        "water": "50 m",
+        "strap": "Steel bracelet, 19 mm",
+        "note": "Sapphire crystal with an anti-reflective coating. Thickness 11.0 mm."
+      }
+    }
+  },
+  "form": {
+    "title": "Private consultation",
+    "intro": "This is a demonstration form: your request will not be sent and no follow-up will take place.",
+    "required": "* — required field",
+    "close": "Close window",
+    "name": {
+      "label": "Name",
+      "placeholder": "How should we address you?"
+    },
+    "method": {
+      "label": "Preferred contact method",
+      "phone": "Phone",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber",
+      "email": "Email"
+    },
+    "contact": {
+      "phone": {
+        "label": "Phone number",
+        "placeholder": "+380 XX XXX XX XX",
+        "error": "Please check the phone number."
+      },
+      "telegram": {
+        "label": "Username or number",
+        "placeholder": "@name or +380…",
+        "error": "Enter a username as @name, or a phone number."
+      },
+      "whatsapp": {
+        "label": "WhatsApp number",
+        "placeholder": "+380 XX XXX XX XX",
+        "error": "Please check the number."
+      },
+      "viber": {
+        "label": "Viber number",
+        "placeholder": "+380 XX XXX XX XX",
+        "error": "Please check the number."
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "name@example.com",
+        "error": "Please check the email address."
+      }
+    },
+    "model": {
+      "label": "Model",
+      "undecided": "Still deciding"
+    },
+    "more": "Additional information",
+    "time": {
+      "label": "Preferred time",
+      "any": "Any time",
+      "morning": "Morning",
+      "day": "Afternoon",
+      "evening": "Evening"
+    },
+    "comment": {
+      "label": "Comment (optional)",
+      "counter": "{n} of 300"
+    },
+    "submit": "Send request",
+    "demoNote": "Demo: no information is sent anywhere.",
+    "errors": {
+      "name": "Please tell us how to address you.",
+      "contactEmpty": "Please fill in your contact details.",
+      "model": "Choose a model or “Still deciding”.",
+      "comment": "Please shorten your comment to 300 characters.",
+      "summary": {
+        "one": "Check {n} field",
+        "other": "Check {n} fields"
+      }
+    },
+    "sending": "Sending…",
+    "success": {
+      "title": "Demonstration complete",
+      "text": "Your request has not been sent. No follow-up will take place.",
+      "choice": "You chose: {model} · {method}",
+      "close": "Close",
+      "collection": "Explore the collection",
+      "announce": "Demonstration complete. Request not sent."
+    },
+    "failure": {
+      "title": "Your request could not be sent",
+      "text": "Your details are still in the form. Please try again.",
+      "retry": "Try again",
+      "close": "Close"
+    }
+  },
+  "alt": {
+    "alba-main": "Alba: slim satin champagne-gold watch with a mother-of-pearl dial and a cream leather strap",
+    "alba-hand": "Alba on a wrist: slim gold case and cream strap",
+    "alba-d1": "Alba dial: mother-of-pearl with fine gold hour markers and hands under softly reflecting crystal",
+    "alba-d2": "Alba crown: gold crown beside the mother-of-pearl dial",
+    "alba-d3": "Alba cream leather strap with stitching and a gold buckle",
+    "meridian-main": "Meridian: classic round brushed-steel watch with a light dial and a black leather strap",
+    "meridian-hand": "Meridian on a wrist: steel case and a textured black strap",
+    "meridian-d1": "Meridian dial: radial brushing, fine hour markers, leaf-shaped hands",
+    "meridian-d2": "Meridian crown: a knurled steel crown on the side of the case",
+    "meridian-d3": "Meridian textured black leather strap with a steel buckle",
+    "aurea-main": "Aurea: cushion-shaped matte yellow-gold case, champagne dial, cognac leather strap",
+    "aurea-hand": "Aurea on a wrist: gold case and cognac strap",
+    "aurea-d1": "Aurea dial: a warm champagne gradient with slim gold hands",
+    "aurea-d2": "Aurea crown: gold crown beside the champagne dial",
+    "aurea-d3": "Aurea cognac leather strap with a gold buckle",
+    "vesper-main": "Vesper: elongated rectangular silver-toned watch with a burgundy dial and strap",
+    "vesper-hand": "Vesper on a wrist: rectangular case and burgundy strap",
+    "vesper-d1": "Vesper dial: deep burgundy gradient with fine silver-toned hour markers and hands",
+    "vesper-d2": "Vesper crown: silver-toned crown on the elongated case",
+    "vesper-d3": "Vesper burgundy leather strap with a silver-toned buckle",
+    "nocturne-main": "Nocturne: round black watch with gold accents and a black rubber strap",
+    "nocturne-hand": "Nocturne on a wrist: black case, gold crown, rubber strap",
+    "nocturne-d1": "Nocturne dial: deep black with gold hour markers and bold gold hands",
+    "nocturne-d2": "Nocturne crown: gold crown on the black case",
+    "nocturne-d3": "Nocturne black rubber strap with a gold-toned buckle",
+    "equinox-main": "Equinox: round steel-and-gold watch with a two-tone dial and a steel bracelet",
+    "equinox-hand": "Equinox on a wrist: gold bezel and steel bracelet",
+    "equinox-d1": "Equinox dial: a light and a dark half within a gold bezel",
+    "equinox-d2": "Equinox crown: gold crown on the steel case",
+    "equinox-d3": "Equinox steel bracelet: brushed links and clasp",
+    "hero-01": "Aurea gold watch with a cognac leather strap in warm light against a dark background",
+    "emo-01": "Aurea on a wrist: gold case, cognac strap, a black sleeve in shadow",
+    "why-01": "Close-up of the Meridian dial: radial brushing, fine hour markers, leaf-shaped hands",
+    "why-02": "Close-up of the Aurea cognac leather strap: rich grain and neat stitching",
+    "why-03": "Close-up of the Alba case side: satin champagne gold with light along the bevel"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may have changed or contain a mistake.",
+    "home": "Back to home",
+    "collection": "Go to the collection"
+  },
+  "meta": {
+    "home": {
+      "title": "Prestige Time — The Six Hours Collection",
+      "description": "Six limited-edition watches and a private consultation. A demo project; the brand is fictional."
+    },
+    "notFound": {
+      "title": "Page not found — Prestige Time"
+    },
+    "collection": {
+      "title": "The Six Hours Collection — Prestige Time",
+      "description": "Alba, Meridian, Aurea, Vesper, Nocturne, Equinox: six models, each in a limited edition of 100 pieces."
+    }
+  },
+  "collection": {
+    "title": "The Six Hours Collection",
+    "description": "Six models. Six expressions of time. Each has a character of its own, inspired by light and the way it changes.",
+    "trust": "Each model comes in a limited edition of 100 pieces. Pricing is discussed during a private consultation."
+  }
+}

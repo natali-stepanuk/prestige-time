@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige Time — дошка концепцій (допоміжний матеріал)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;1,7..72,300&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --page:#050505; --page-text:#cfcfcf; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--page-text); font:15px/1.5 Inter, system-ui, sans-serif; }
+  .intro { max-width:1100px; margin:0 auto; padding:40px 24px 8px; }
+  .intro h1 { font:500 20px/1.3 Inter, sans-serif; margin:0 0 8px; color:#fff; }
+  .intro p { margin:0 0 6px; color:#a8a8a8; max-width:70ch; }
+  .intro .note { color:#d9b86a; }
+  .concept { --r:2px; max-width:1100px; margin:32px auto; padding:0 24px; }
+  .frame { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; }
+  .label { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 28px; border-bottom:1px solid var(--line); font:500 12px/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .mood { position:relative; min-height:300px; padding:48px 28px; display:flex; flex-direction:column; justify-content:flex-end; background:
+      radial-gradient(60% 90% at 72% 40%, var(--glow) 0%, transparent 62%),
+      linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%); }
+  .mood .ring { position:absolute; right:12%; top:50%; width:220px; height:220px; transform:translateY(-50%); border-radius:50%;
+      border:1px solid var(--accent); opacity:.55; box-shadow:0 0 80px var(--glow), inset 0 0 40px var(--glow); }
+  .mood .ring::after { content:""; position:absolute; inset:26px; border-radius:50%; border:1px solid var(--line); }
+  .mood .kicker { font:500 12px/1 var(--sans); letter-spacing:.28em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+  .mood h2 { margin:0 0 14px; font:var(--h-weight) clamp(34px,5vw,58px)/1.08 var(--serif); letter-spacing:var(--h-track); max-width:14ch; color:var(--text); }
+  .mood h2 em { font-style:italic; color:var(--accent); }
+  .mood p { margin:0; max-width:46ch; font:400 16px/1.6 var(--sans); color:var(--muted-strong); }
+  .grid { display:grid; grid-template-columns:1.1fr 1fr; gap:0; }
+  .cell { padding:28px; border-top:1px solid var(--line); }
+  .cell + .cell { border-left:1px solid var(--line); }
+  .cell h3 { margin:0 0 16px; font:500 11px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .sw { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; }
+  .sw div { font:12px/1.35 var(--sans); color:var(--muted-strong); }
+  .sw i { display:block; height:54px; border-radius:var(--r); border:1px solid var(--line); margin-bottom:6px; }
+  .sw b { display:block; font-weight:500; color:var(--text); }
+  .type-big { font:var(--h-weight) 34px/1.15 var(--serif); letter-spacing:var(--h-track); margin:0 0 6px; color:var(--text); }
+  .type-mid { font:var(--h-weight) 22px/1.25 var(--serif); margin:0 0 16px; color:var(--text); }
+  .type-it { font:italic 400 20px/1.4 var(--serif); color:var(--accent); margin:0 0 16px; }
+  .body { font:400 15px/1.65 var(--sans); color:var(--muted-strong); margin:0 0 12px; max-width:52ch; }
+  .spec { font:12px/1.5 var(--sans); color:var(--muted); margin:0; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .btn { font:500 13px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; padding:15px 24px; border-radius:var(--r); cursor:default; }
+  .btn.primary { background:var(--accent); color:var(--on-accent); border:1px solid var(--accent); }
+  .btn.sec { background:transparent; color:var(--text); border:1px solid var(--line-strong); }
+  .btn.ghost { background:transparent; color:var(--accent); border:1px solid transparent; padding-left:0; }
+  .badge { font:500 11px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; padding:7px 10px; border:1px solid var(--accent); color:var(--accent); border-radius:var(--r); }
+  .verdict { padding:18px 28px; border-top:1px solid var(--line); font:14px/1.55 var(--sans); color:var(--muted-strong); }
+  .verdict b { color:var(--text); font-weight:500; }
+
+  /* A — Champagne */
+  .A { --bg:#0b0a09; --surface:#151210; --line:#2a2520; --line-strong:#6b5a3a; --text:#efe9df; --muted-strong:#c9c2b6; --muted:#8f887c;
+       --accent:#c9aa6c; --on-accent:#14110c; --glow:rgba(201,170,108,.16);
+       --serif:'Playfair Display',serif; --sans:Inter,sans-serif; --h-weight:400; --h-track:-.01em; }
+  /* B — Platinum */
+  .B { --bg:#090b0e; --surface:#11151a; --line:#232a31; --line-strong:#56626e; --text:#eaeef2; --muted-strong:#bcc5cf; --muted:#808b97;
+       --accent:#c5ced8; --on-accent:#0c0f12; --glow:rgba(160,185,215,.14);
+       --serif:'Cormorant Garamond',serif; --sans:Manrope,sans-serif; --h-weight:300; --h-track:0; }
+  .B .mood h2 { font-size:clamp(40px,6vw,68px); }
+  .B .type-big { font-size:40px; } .B .type-mid { font-size:26px; } .B .type-it { font-size:24px; }
+  .B .gold { color:#b89b5e; }
+  /* C — Bronze */
+  .C { --bg:#0d0907; --surface:#1a110c; --line:#2f221a; --line-strong:#7a5738; --text:#ece0d2; --muted-strong:#cbbcab; --muted:#948472;
+       --accent:#b98255; --on-accent:#140c07; --glow:rgba(185,130,85,.2);
+       --serif:Literata,serif; --sans:Onest,sans-serif; --h-weight:300; --h-track:-.015em; }
+
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } .cell + .cell { border-left:0; } .mood .ring { display:none; } }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Prestige Time — дошка концепцій (3.1а)</h1>
+  <p>Допоміжний матеріал для порівняння кольору й шрифтів. Це <b>не</b> дизайн сайту: жодних сторінок і компонентів. «Годинник» у верхніх блоках — умовне світлове кільце, а не зображення.</p>
+  <p class="note">Нічого не затверджено. Значення кольорів орієнтовні; контраст за WCAG перевіримо числами на Етапі 4. Логотип не показано (окремий підетап).</p>
+  <p>Шрифти підвантажуються з Google Fonts, потрібен інтернет. Усі шрифти мають кирилицю.</p>
+</div>
+
+<!-- ============ A ============ -->
+<section class="concept A">
+  <div class="frame">
+    <div class="label"><span>Концепція A · «Champagne»</span><span>Playfair Display + Inter</span></div>
+    <div class="mood">
+      <div class="ring"></div>
+      <div class="kicker">Limited collection</div>
+      <h2>Час, який <em>варто</em> зберегти</h2>
+      <p>Шість годинників, кожен — окрема історія. Запросіть особисту консультацію без зобов'язань.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>Палітра</h3>
+        <div class="sw">
+          <div><i style="background:#0b0a09"></i><b>Тло</b>#0B0A09</div>
+          <div><i style="background:#151210"></i><b>Поверхня</b>#151210</div>
+          <div><i style="background:#c9aa6c"></i><b>Шампанське золото</b>#C9AA6C</div>
+          <div><i style="background:#efe9df"></i><b>Текст</b>#EFE9DF</div>
+          <div><i style="background:#c9c2b6"></i><b>Срібло (текст)</b>#C9C2B6</div>
+          <div><i style="background:#2a2520"></i><b>Лінії</b>#2A2520</div>
+        </div>
+        <p class="spec" style="margin-top:16px">Золото — головний акцент, срібло — для другорядного тексту. Тепле чорне.</p>
+      </div>
+      <div class="cell">
+        <h3>Типографіка</h3>
+        <p class="type-big">Prestige Time</p>
+        <p class="type-mid">Чому Prestige Time</p>
+        <p class="type-it">«Годинник говорить за вас»</p>
+        <p class="body">Кожна модель створена невеликим тиражем. Ми розповімо про механізм, матеріали й допоможемо обрати той, що відповідає вам — без поспіху.</p>
+        <p class="spec">Playfair: контрастний класичний серіф, найближчий до початкового макета.</p>
+      </div>
+    </div>
+    <div class="cell" style="border-top:1px solid var(--line)">
+      <h3>Настрій елементів (лише зразок кольору й шрифту)</h3>
+      <div class="row"><span class="btn primary">Консультація</span><span class="btn sec">Колекція</span><span class="btn ghost">Детальніше →</span><span class="badge">Limited</span></div>
+    </div>
+    <div class="verdict"><b>Враження:</b> класично й упізнавано, найближче до початкового дизайну. <b>Ризик:</b> найбільша схожість на «типовий люкс», треба стримувати золото.</div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="concept B">
+  <div class="frame">
+    <div class="label"><span>Концепція B · «Platinum»</span><span>Cormorant Garamond + Manrope</span></div>
+    <div class="mood">
+      <div class="ring"></div>
+      <div class="kicker">Limited collection</div>
+      <h2>Час, який <em>варто</em> зберегти</h2>
+      <p>Шість годинників, кожен — окрема історія. Запросіть особисту консультацію без зобов'язань.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>Палітра</h3>
+        <div class="sw">
+          <div><i style="background:#090b0e"></i><b>Тло</b>#090B0E</div>
+          <div><i style="background:#11151a"></i><b>Поверхня</b>#11151A</div>
+          <div><i style="background:#c5ced8"></i><b>Платина (акцент)</b>#C5CED8</div>
+          <div><i style="background:#eaeef2"></i><b>Текст</b>#EAEEF2</div>
+          <div><i style="background:#b89b5e"></i><b>Золото (крапка)</b>#B89B5E</div>
+          <div><i style="background:#232a31"></i><b>Лінії</b>#232A31</div>
+        </div>
+        <p class="spec" style="margin-top:16px">Срібло/платина — основа, золото лише дрібними деталями (наприклад, <span class="gold">Limited</span>). Холодне чорне.</p>
+      </div>
+      <div class="cell">
+        <h3>Типографіка</h3>
+        <p class="type-big">Prestige Time</p>
+        <p class="type-mid">Чому Prestige Time</p>
+        <p class="type-it">«Годинник говорить за вас»</p>
+        <p class="body">Кожна модель створена невеликим тиражем. Ми розповімо про механізм, матеріали й допоможемо обрати той, що відповідає вам — без поспіху.</p>
+        <p class="spec">Cormorant: надлегкий «вітринний» серіф; потребує великих розмірів (дрібний кегль не для нього).</p>
+      </div>
+    </div>
+    <div class="cell" style="border-top:1px solid var(--line)">
+      <h3>Настрій елементів (лише зразок кольору й шрифту)</h3>
+      <div class="row"><span class="btn primary">Консультація</span><span class="btn sec">Колекція</span><span class="btn ghost">Детальніше →</span><span class="badge" style="border-color:#b89b5e;color:#b89b5e">Limited</span></div>
+    </div>
+    <div class="verdict"><b>Враження:</b> найтихіше й найсучасніше; відповідає «стриманості». <b>Ризик:</b> холодніше, ніж «тепла увага» з брифу; золото майже зникає, зв'язок з макетом слабший.</div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="concept C">
+  <div class="frame">
+    <div class="label"><span>Концепція C · «Bronze»</span><span>Literata + Onest</span></div>
+    <div class="mood">
+      <div class="ring"></div>
+      <div class="kicker">Limited collection</div>
+      <h2>Час, який <em>варто</em> зберегти</h2>
+      <p>Шість годинників, кожен — окрема історія. Запросіть особисту консультацію без зобов'язань.</p>
+    </div>
+    <div class="grid">
+      <div class="cell">
+        <h3>Палітра</h3>
+        <div class="sw">
+          <div><i style="background:#0d0907"></i><b>Тло</b>#0D0907</div>
+          <div><i style="background:#1a110c"></i><b>Поверхня</b>#1A110C</div>
+          <div><i style="background:#b98255"></i><b>Бронза (акцент)</b>#B98255</div>
+          <div><i style="background:#ece0d2"></i><b>Текст</b>#ECE0D2</div>
+          <div><i style="background:#cbbcab"></i><b>Тепле срібло</b>#CBBCAB</div>
+          <div><i style="background:#2f221a"></i><b>Лінії</b>#2F221A</div>
+        </div>
+        <p class="spec" style="margin-top:16px">Глибока еспресо-основа й мідно-бронзовий акцент. Найтепліша й найлюдяніша.</p>
+      </div>
+      <div class="cell">
+        <h3>Типографіка</h3>
+        <p class="type-big">Prestige Time</p>
+        <p class="type-mid">Чому Prestige Time</p>
+        <p class="type-it">«Годинник говорить за вас»</p>
+        <p class="body">Кожна модель створена невеликим тиражем. Ми розповімо про механізм, матеріали й допоможемо обрати той, що відповідає вам — без поспіху.</p>
+        <p class="spec">Literata: сучасний «книжковий» серіф із характером; Onest — м'який гротеск для тексту.</p>
+      </div>
+    </div>
+    <div class="cell" style="border-top:1px solid var(--line)">
+      <h3>Настрій елементів (лише зразок кольору й шрифту)</h3>
+      <div class="row"><span class="btn primary">Консультація</span><span class="btn sec">Колекція</span><span class="btn ghost">Детальніше →</span><span class="badge">Limited</span></div>
+    </div>
+    <div class="verdict"><b>Враження:</b> тепло, глибоко, «тепла увага» відчувається найсильніше. <b>Ризик:</b> бронза відходить від «золото + срібло» з макета; може стати менш «люксовою» за класичне золото.</div>
+  </div>
+</section>
+
+</body>
+</html>

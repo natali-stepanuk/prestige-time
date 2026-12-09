@@ -1,0 +1,266 @@
+---
+// ЛОКАЛЬНИЙ каталог станів. Маршрут додається лише в режимі `npm run dev`
+// (astro.config.mjs), тому в зібраний сайт не потрапляє.
+// Підписи самого каталогу вшиті навмисно: це інструмент перевірки, а не сайт.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import Checkbox from '../components/Checkbox.astro';
+import ConsultModal from '../components/ConsultModal.astro';
+import ConsultPanel from '../components/ConsultPanel.astro';
+import EmptyState from '../components/EmptyState.astro';
+import Filter from '../components/Filter.astro';
+import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
+import Header from '../components/Header.astro';
+import IconButton from '../components/IconButton.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import ModelCard from '../components/ModelCard.astro';
+import ModelGrid from '../components/ModelGrid.astro';
+import NotFoundBlock from '../components/NotFoundBlock.astro';
+import Select from '../components/Select.astro';
+import Showcase from '../components/Showcase.astro';
+import Skeleton from '../components/Skeleton.astro';
+import TextField from '../components/TextField.astro';
+import { useTranslations } from '../i18n/index.js';
+import { models, path } from '../lib/site.js';
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const aurea = models[2];
+const route = lang === 'uk' ? '/catalog' : '/catalog/en';
+const states = [['default', undefined], ['hover', 'hover'], ['focus', 'focus'], ['active', 'active']];
+const links = [
+  ['collection', path(lang, '/collection')],
+  ['why', `${path(lang, '/')}#why`],
+  ['contacts', `${path(lang, '/')}#contacts`],
+];
+const options = [{ value: 'undecided', label: t('form.model.undecided') }, { value: 'aurea', label: 'Aurea' }];
+
+const sections = [
+  ['type', 'Типографіка'], ['buttons', 'Кнопки'], ['links', 'Посилання'], ['fields', 'Поля'], ['choices', 'Вибір і фільтр'],
+  ['cards', 'Картка'], ['grid', 'Сітка'], ['showcase', 'Вітрина'], ['gallery', 'Галерея'], ['header', 'Шапка й меню'],
+  ['modal', 'Форма'], ['service', 'Службові'], ['footer', 'Футер'],
+];
+---
+<BaseLayout lang={lang} title="Каталог станів (локальний)" noindex>
+  <Header slot="header" lang={lang} />
+
+  <div class="container catalog">
+    <h1 class="text-h1" lang="uk">Каталог станів</h1>
+    <p class="text-body-sm note" lang="uk">
+      Лише локально, не публікується. Мова зразків: <a class="link" href="/catalog">UA</a> · <a class="link" href="/catalog/en">EN</a> (поточна: {route}).
+      Стани «hover», «focus», «active» показано примусово; справжні перевіряйте мишею та клавішею Tab.
+    </p>
+    <ul class="toc text-body-sm" lang="uk">
+      {sections.map(([id, title]) => <li><a class="link" href={`#${id}`}>{title}</a></li>)}
+    </ul>
+
+    <section id="type">
+      <h2 class="text-h2" lang="uk">Типографіка</h2>
+      <p class="text-display" lang="en">Time worth keeping.</p>
+      <p class="text-h1">{t('home.showcase.title')}</p>
+      <p class="text-h2">{t('form.title')}</p>
+      <p class="text-h3">{t('form.success.title')}</p>
+      <p class="text-h4" lang="en">Meridian</p>
+      <p class="text-number">02 / 06</p>
+      <p class="text-numeral">100</p>
+      <p class="text-body-lg">{t('home.showcase.description')}</p>
+      <p class="text-body">{t('models.aurea.description')}</p>
+      <p class="text-body-sm">{t('models.aurea.card')}</p>
+      <p class="text-caption">{t('common.series')}</p>
+      <p class="text-label">{t('model.cta')}</p>
+      <Badge lang={lang} />
+    </section>
+
+    <section id="buttons">
+      <h2 class="text-h2" lang="uk">Кнопки</h2>
+      {['primary', 'secondary', 'ghost'].map((variant) => (
+        <div class="row">
+          <p class="label text-caption">{variant}</p>
+          {states.map(([name, state]) => (
+            <figure><Button variant={variant} data-state={state}>{t('common.consultation')}</Button><figcaption class="text-caption">{name}</figcaption></figure>
+          ))}
+          <figure><Button variant={variant} disabled>{t('common.consultation')}</Button><figcaption class="text-caption">disabled</figcaption></figure>
+          {variant === 'primary' && <figure><Button loading loadingLabel={t('form.sending')}>{t('form.submit')}</Button><figcaption class="text-caption">loading</figcaption></figure>}
+        </div>
+      ))}
+      <div class="row">
+        <p class="label text-caption">малий розмір, на всю ширину</p>
+        <Button size="sm">{t('common.consultation')}</Button>
+        <div class="narrow"><Button block>{t('model.cta')}</Button></div>
+      </div>
+      <div class="row">
+        <p class="label text-caption">іконкові</p>
+        {states.map(([name, state]) => (
+          <figure><IconButton icon="close" label={t('form.close')} data-state={state} /><figcaption class="text-caption">{name}</figcaption></figure>
+        ))}
+        <figure><IconButton icon="prev" label={t('home.showcase.prev')} aria-disabled="true" /><figcaption class="text-caption">disabled</figcaption></figure>
+        <IconButton icon="next" label={t('home.showcase.next')} />
+        <IconButton icon="menu" label={t('common.menu.open')} />
+        <IconButton icon="plus" label={t('model.zoom.in')} />
+        <IconButton icon="minus" label={t('model.zoom.out')} />
+      </div>
+    </section>
+
+    <section id="links">
+      <h2 class="text-h2" lang="uk">Посилання</h2>
+      <div class="row">
+        <p class="label text-caption">у тексті</p>
+        {states.map(([name, state]) => (
+          <figure><a class="link text-body" href="#links" data-state={state}>{t('home.showcase.all')}</a><figcaption class="text-caption">{name}</figcaption></figure>
+        ))}
+      </div>
+      <div class="row">
+        <p class="label text-caption">навігація</p>
+        {states.map(([name, state]) => (
+          <figure><a class="nav-link text-label" href="#links" data-state={state}><span>{t('common.nav.collection')}</span></a><figcaption class="text-caption">{name}</figcaption></figure>
+        ))}
+        <figure><a class="nav-link text-label" href="#links" aria-current="page"><span>{t('common.nav.collection')}</span></a><figcaption class="text-caption">поточна</figcaption></figure>
+      </div>
+      <div class="row">
+        <p class="label text-caption">перемикач мови</p>
+        <LangSwitch lang={lang} />
+        <LangSwitch lang={lang} states={{ uk: 'focus' }} />
+      </div>
+    </section>
+
+    <section id="fields">
+      <h2 class="text-h2" lang="uk">Поля</h2>
+      <div class="grid">
+        <div><p class="text-caption">default</p><TextField id="c-default" label={t('form.name.label')} placeholder={t('form.name.placeholder')} /></div>
+        <div><p class="text-caption">hover</p><TextField id="c-hover" label={t('form.name.label')} placeholder={t('form.name.placeholder')} data-state="hover" /></div>
+        <div><p class="text-caption">focus</p><TextField id="c-focus" label={t('form.name.label')} placeholder={t('form.name.placeholder')} data-state="focus" /></div>
+        <div><p class="text-caption">заповнене</p><TextField id="c-filled" label={t('form.name.label')} value="Alba" /></div>
+        <div><p class="text-caption">помилка</p><TextField id="c-error" label={t('form.contact.email.label')} value="name@" error={t('form.contact.email.error')} /></div>
+        <div><p class="text-caption">disabled</p><TextField id="c-disabled" label={t('form.name.label')} placeholder={t('form.name.placeholder')} disabled /></div>
+        <div><p class="text-caption">textarea</p><TextField id="c-area" textarea label={t('form.comment.label')} /></div>
+        <div><p class="text-caption">select</p><Select id="c-select" label={t('form.model.label')} options={options} /></div>
+        <div><p class="text-caption">select: помилка</p><Select id="c-select-invalid" label={t('form.model.label')} options={options} error={t('form.errors.model')} /></div>
+        <div><p class="text-caption">select: disabled</p><Select id="c-select-disabled" label={t('form.model.label')} options={options} disabled /></div>
+      </div>
+    </section>
+
+    <section id="choices">
+      <h2 class="text-h2" lang="uk">Чекбокс, список, фільтр, бейдж</h2>
+      <div class="row">
+        <p class="label text-caption">чекбокс: default, обраний, помилка, disabled</p>
+        <Checkbox label={t('form.more')} />
+        <Checkbox label={t('form.more')} checked />
+        <Checkbox label={t('form.more')} error />
+        <Checkbox label={t('form.more')} disabled />
+        <Checkbox label={t('form.more')} disabled checked />
+      </div>
+      <div class="grid">
+        <div><p class="text-caption">спосіб зв'язку (випадний список)</p><Select id="c-method" label={t('form.method.label')} options={['phone', 'telegram', 'whatsapp', 'viber', 'email'].map((value) => ({ value, label: t(`form.method.${value}`) }))} /></div>
+
+        <div><p class="text-caption">фільтр: «Усі» обрано</p><Filter lang={lang} /></div>
+        <div><p class="text-caption">фільтр: hover і focus</p><Filter lang={lang} value="him" states={{ all: 'hover', her: 'focus' }} /></div>
+        <div class="w280"><p class="text-caption">фільтр у ширині 280 px (екран 320)</p><Filter lang={lang} value="him" /></div>
+        <div><p class="text-caption">бейдж (не інтерактивний)</p><Badge lang={lang} /></div>
+      </div>
+    </section>
+
+    <section id="cards">
+      <h2 class="text-h2" lang="uk">Картка моделі</h2>
+      <div class="grid cards">
+        <div><p class="text-caption">default (наведіть мишу)</p><ModelCard lang={lang} model={aurea} idPrefix="c1" /></div>
+        <div><p class="text-caption">hover</p><ModelCard lang={lang} model={aurea} idPrefix="c2" state="hover" /></div>
+        <div><p class="text-caption">фокус на дії</p><ModelCard lang={lang} model={aurea} idPrefix="c3" detailsState="focus" /></div>
+        <div><p class="text-caption">завантаження фото</p><ModelCard lang={lang} model={aurea} idPrefix="c4" loading /></div>
+        <div><p class="text-caption">помилка фото</p><ModelCard lang={lang} model={aurea} idPrefix="c5" broken /></div>
+      </div>
+    </section>
+
+    <section id="grid">
+      <h2 class="text-h2" lang="uk">Сітка колекції з фільтром і лічильником</h2>
+      <ModelGrid lang={lang} />
+      <p class="text-caption" lang="uk">Порожній стан (захисний):</p>
+      <EmptyState lang={lang} />
+    </section>
+
+    <section id="showcase">
+      <h2 class="text-h2" lang="uk">Вітрина</h2>
+      <p class="text-caption" lang="uk">Стрілки, мініатюри, ← →, свайп. На першій і останній моделі стрілка неактивна. Анімація переходу буде на 8.5.</p>
+      <Showcase lang={lang} />
+    </section>
+
+    <section id="gallery">
+      <h2 class="text-h2" lang="uk">Галерея, хотспоти, збільшення</h2>
+      <div class="gallery-demo"><Gallery lang={lang} model={aurea} /></div>
+      <p class="text-caption" lang="uk">Службові повідомлення збільшення:</p>
+      <ul class="text-caption">
+        <li>{t('model.zoom.loading')}</li>
+        <li>{t('model.zoom.error')}</li>
+        <li>{t('model.zoom.unavailable')}</li>
+      </ul>
+    </section>
+
+    <section id="header">
+      <h2 class="text-h2" lang="uk">Шапка й мобільне меню</h2>
+      <p class="text-caption" lang="uk">Жива шапка зверху сторінки. Нижче статичні зразки; повна навігація від 1200 px.</p>
+      <p class="text-caption" lang="uk">на початку сторінки (прозора)</p>
+      <Header lang={lang} preview />
+      <p class="text-caption" lang="uk">після прокручування, поточний розділ</p>
+      <Header lang={lang} preview scrolled current="collection" />
+      <p class="text-caption" lang="uk">мобільне меню (відкрите)</p>
+      <div class="menu-demo"><MobileMenu lang={lang} links={links} current="collection" preview /></div>
+    </section>
+
+    <section id="modal">
+      <h2 class="text-h2" lang="uk">Вікно консультації</h2>
+      <div class="row">
+        <Button data-consult>{t('common.consultation')}</Button>
+        <Button variant="secondary" data-consult data-model="vesper">{t('common.consultation')} · Vesper</Button>
+        <a class="link text-body-sm" href={`${route}?test=send-error`} lang="uk">Увімкнути помилку надсилання (тест)</a>
+      </div>
+      <div class="grid panels">
+        <div><p class="text-caption">звичайний</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-normal" /></div></div>
+        <div><p class="text-caption">помилка заповнення</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-invalid" invalid /></div></div>
+        <div><p class="text-caption">«Додаткова інформація» розгорнута</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-more" expanded /></div></div>
+        <div><p class="text-caption">надсилання</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-sending" sending /></div></div>
+        <div><p class="text-caption">успіх</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-success" view="success" /></div></div>
+        <div><p class="text-caption">помилка надсилання</p><div class="panel"><ConsultPanel lang={lang} idPrefix="p-failure" view="failure" /></div></div>
+      </div>
+    </section>
+
+    <section id="service">
+      <h2 class="text-h2" lang="uk">Заглушки й 404</h2>
+      <div class="grid"><div><p class="text-caption">скелетон 4:5</p><Skeleton ratio="4 / 5" /></div></div>
+      <div class="panel"><NotFoundBlock lang={lang} heading="h3" /></div>
+    </section>
+
+    <section id="footer"><h2 class="text-h2" lang="uk">Футер</h2></section>
+  </div>
+
+  <Fragment slot="after">
+    <Footer lang={lang} />
+    <ConsultModal lang={lang} />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .catalog { padding-block: var(--section-inner-gap); }
+  .note { color: var(--ink-muted); }
+  .toc { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: 0; list-style: none; }
+  .toc a { display: inline-flex; align-items: center; min-height: var(--tap-target); }
+  section { display: flex; flex-direction: column; gap: var(--stack-gap); padding-block: var(--section-inner-gap); border-top: var(--border-hairline); scroll-margin-top: var(--header-height); }
+  section > p, section > h2 { margin: 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+  .label { flex-basis: 100%; margin: 0; }
+  figure { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin: 0; }
+  .narrow { width: 280px; max-width: 100%; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); align-items: start; }
+  .grid > div { min-width: 0; }
+  .w280 { width: 280px; max-width: 100%; }
+  .gallery-demo { max-width: 40rem; }
+  .menu-demo { max-width: 375px; }
+  .panel { border: var(--border-hairline); border-radius: var(--radius-lg); background: var(--surface); }
+  @media (min-width: 640px) {
+    .grid, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import ModelPage from '../../components/ModelPage.astro';
+import { models } from '../../lib/site.js';
+
+// Шість моделей за шаблоном Alba (затверджено 2026-11-26).
+export const getStaticPaths = () => models.map((model) => ({ params: { slug: model.slug }, props: { model } }));
+
+const { model } = Astro.props;
+---
+<ModelPage lang="uk" model={model} />

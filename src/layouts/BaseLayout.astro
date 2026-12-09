@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import '../styles/components.css';
+import LangRedirect from '../components/LangRedirect.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+
+// route: адреса сторінки без мовного префікса; без неї (404, каталог) SEO-посилань немає.
+const { lang, title, description, route, noindex = false, bare = false } = Astro.props;
+const t = useTranslations(lang);
+const indexed = !noindex && route;
+// Повні адреси можливі лише з доменом (astro.config.mjs, SITE_URL).
+const absolute = (to) => new URL(to, Astro.site).href;
+const canonical = indexed && Astro.site ? absolute(path(lang, route)) : null;
+// Не більше 2 попередньо завантажених шрифтів (07-performance-budget.md, 4).
+const preload = ['noto-serif-display-latin', lang === 'uk' ? 'onest-cyrillic' : 'onest-latin'];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    {lang === 'uk' && route === '/' && <LangRedirect />}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="uk" href={absolute(path('uk', route))} />
+        <link rel="alternate" hreflang="en" href={absolute(path('en', route))} />
+        <link rel="alternate" hreflang="x-default" href={absolute(path('uk', route))} />
+      </>
+    )}
+    {indexed && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:locale" content={lang === 'uk' ? 'uk_UA' : 'en_GB'} />
+      </>
+    )}
+    {canonical && (
+      <>
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={absolute('/images/og-01.jpg')} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={t('alt.hero-01')} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {preload.map((name) => <link rel="preload" href={`/fonts/${name}.woff2`} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('common.skipToContent')}</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="after" />
+    <script>
+      import '../scripts/reveal.js';
+      import '../scripts/shimmer.js';
+    </script>
+  </body>
+</html>

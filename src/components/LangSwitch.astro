@@ -1,0 +1,27 @@
+---
+// Перемикач мови (04-tokens.md, 8.2; 06-i18n-rules.md, 4). Звичайні посилання.
+// Збереження вибору, фільтр і якір в адресі: scripts/lang.js.
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang, route = '/', states = {} } = Astro.props;
+const t = useTranslations(lang);
+const options = ['uk', 'en'];
+---
+<div class="lang-switch" role="group" aria-label={t('common.lang.group')}>
+  {options.map((option, i) => (
+    <>
+      {i > 0 && <span class="separator" aria-hidden="true">·</span>}
+      <a class="nav-link text-label" href={path(option, route)} lang={option} hreflang={option} aria-current={option === lang ? 'true' : undefined} aria-label={t(`common.lang.${option}Name`)} data-state={states[option]} data-lang-link data-keep-path={route === '/404' ? '' : undefined}>
+        <span>{t(`common.lang.${option}Short`)}</span>
+      </a>
+    </>
+  ))}
+</div>
+<script>
+  import '../scripts/lang.js';
+</script>
+<style>
+  .lang-switch { display: inline-flex; align-items: center; gap: var(--control-gap); }
+  .separator { color: var(--ink-subtle); }
+  .nav-link { justify-content: center; }
+</style>

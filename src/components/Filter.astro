@@ -1,0 +1,24 @@
+---
+// Фільтр «Усі / Для нього / Для неї». Повідомляє про вибір подією filterchange.
+import Icon from './Icon.astro';
+import { useTranslations } from '../i18n/index.js';
+const { lang, value = 'all', states = {} } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="filter" data-filter>
+  <div class="segmented" role="group" aria-label={t('filter.label')} data-fit>
+    {['all', 'him', 'her'].map((option) => (
+      <button type="button" class="segment text-label" data-value={option} data-state={states[option]} aria-pressed={String(option === value)}>
+        <Icon class="tick" name="check" size={16} />
+        <span>{t(`filter.${option}`)}</span>
+      </button>
+    ))}
+  </div>
+</div>
+<script>
+  import '../scripts/filter.js';
+  import '../scripts/fit-segmented.js';
+</script>
+<style>
+  .filter { min-width: 0; width: 100%; }
+</style>

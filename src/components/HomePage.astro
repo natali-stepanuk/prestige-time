@@ -1,0 +1,173 @@
+---
+// Головна: порядок секцій із 02-sitemap.md, 3 і 02-wireframes.md, 1.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArtPicture from './ArtPicture.astro';
+import Brands from './Brands.astro';
+import Button from './Button.astro';
+import ConsultModal from './ConsultModal.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Picture from './Picture.astro';
+import Showcase from './Showcase.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Фото переваг дібрано за змістом кадрів; «Ексклюзивність» без фото.
+const advantages = [['movement', 'why-01'], ['design', 'why-03'], ['materials', 'why-02'], ['exclusive']];
+const trust = ['originality', 'warranty', 'service'];
+const steps = ['one', 'two', 'three'];
+const contacts = [
+  [t('contacts.phoneLabel'), t('contacts.phone')],
+  [t('contacts.telegramLabel'), t('contacts.telegram')],
+  [t('contacts.whatsappLabel'), t('contacts.phone')],
+  [t('contacts.viberLabel'), t('contacts.phone')],
+  [t('contacts.emailLabel'), t('contacts.email')],
+  [t('contacts.hoursLabel'), t('contacts.hours')],
+];
+---
+<BaseLayout lang={lang} route="/" title={t('meta.home.title')} description={t('meta.home.description')}>
+  <Header slot="header" lang={lang} />
+
+  <Hero lang={lang} />
+
+  <section class="section container" id="why" aria-labelledby="why-title" data-reveal>
+    <div class="intro">
+      <h2 class="text-h2" id="why-title"><Brands lang={lang} text={t('home.why.title')} /></h2>
+      <p class="text-body-lg muted">{t('home.why.intro')}</p>
+    </div>
+    <ul class="advantages">
+      {advantages.map(([key, photo]) => (
+        <li>
+          {photo
+            ? <span class="photo"><Picture id={photo} alt={t(`alt.${photo}`)} ratio="3 / 2" sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw" /></span>
+            : <span class="numeral text-numeral" aria-hidden="true">100</span>}
+          <h3 class="text-h3">{t(`home.why.${key}.title`)}</h3>
+          <p class="text-body-sm muted">{t(`home.why.${key}.text`)}</p>
+        </li>
+      ))}
+    </ul>
+    <ul class="trust">
+      {trust.map((key) => (
+        <li>
+          <h3 class="text-h4">{t(`home.trust.${key}.title`)}</h3>
+          <p class="text-body-sm muted"><Brands lang={lang} text={t(`home.trust.${key}.text`)} /></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section emotion" aria-labelledby="emotion-title" data-reveal>
+    <div class="emotion-media"><ArtPicture id="emo-01" alt={t('alt.emo-01')} /></div>
+    <div class="emotion-text">
+      <h2 class="text-h2" id="emotion-title">{t('home.emotion.title')}</h2>
+      <p class="text-body-lg muted">{t('home.emotion.text')}</p>
+    </div>
+  </section>
+
+  <section class="section container" id="collection" aria-labelledby="collection-title">
+    <div class="intro" data-reveal>
+      <p class="text-overline" lang="en">{t('common.limited')}</p>
+      <h2 class="text-h2" id="collection-title"><Brands lang={lang} text={t('home.showcase.title')} /></h2>
+      <p class="text-body-lg muted">{t('home.showcase.description')}</p>
+    </div>
+    <Showcase lang={lang} />
+    <div class="center"><Button variant="secondary" href={path(lang, '/collection')}>{t('home.showcase.all')}</Button></div>
+  </section>
+
+  <section class="section container" aria-labelledby="steps-title" data-reveal>
+    <h2 class="text-h2" id="steps-title">{t('home.steps.title')}</h2>
+    <ol class="steps">
+      {steps.map((key, i) => (
+        <li>
+          <span class="text-number number" aria-hidden="true">0{i + 1}</span>
+          <h3 class="text-h4">{t(`home.steps.${key}.title`)}</h3>
+          <p class="text-body-sm muted">{t(`home.steps.${key}.text`)}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="cta"><Button class="cta-button" data-consult aria-haspopup="dialog">{t('model.cta')}</Button></div>
+  </section>
+
+  <section class="section container" id="contacts" aria-labelledby="contacts-title" data-reveal>
+    <div class="intro">
+      <h2 class="text-h2" id="contacts-title">{t('contacts.title')}</h2>
+      <p class="text-body-lg muted">{t('contacts.intro')}</p>
+    </div>
+    <dl class="contacts">
+      {contacts.map(([label, value]) => (
+        <div>
+          <dt class="text-caption">{label}</dt>
+          <dd class="text-body">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="text-caption">{t('contacts.note')}</p>
+    <div class="cta"><Button data-consult aria-haspopup="dialog">{t('common.consultation')}</Button></div>
+  </section>
+
+  <Fragment slot="after">
+    <Footer lang={lang} />
+    <ConsultModal lang={lang} />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .section { display: flex; flex-direction: column; gap: var(--section-inner-gap); margin-top: var(--section-gap); }
+  /* Останню секцію від футера відділяє такий самий відступ. */
+  #contacts { margin-bottom: var(--section-gap); }
+  h2, h3, p, dd { margin: 0; }
+  ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+  .muted { max-width: var(--measure); color: var(--ink-muted); }
+  .intro { display: flex; flex-direction: column; gap: var(--stack-gap); }
+
+  .advantages, .trust, .steps, .contacts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-inner-gap) var(--grid-gap); align-items: start; }
+  .advantages li, .trust li, .steps li { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .photo :global(.picture) { border-radius: var(--radius-lg); }
+  /* «Ексклюзивність»: число на місці фото, лінія замість картки. */
+  .numeral { display: flex; align-items: flex-end; border-bottom: var(--border-hairline); }
+  /* Висота як у фото лише там, де є колонки поруч; на телефоні без порожнього місця. */
+  @media (min-width: 640px) { .numeral { aspect-ratio: 3 / 2; } }
+  .trust { padding-top: var(--section-inner-gap); border-top: var(--border-hairline); }
+  .steps li { padding-top: var(--space-5); border-top: var(--border-hairline); }
+  .number { color: var(--accent); }
+  .contacts { gap: var(--space-5) var(--grid-gap); }
+  .contacts div { min-width: 0; }
+  dd { overflow-wrap: anywhere; }
+  .center { display: flex; justify-content: center; }
+  .cta { display: flex; flex-direction: column; }
+
+  .emotion { gap: var(--stack-gap); }
+  .emotion-media :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .emotion-text { display: flex; flex-direction: column; gap: var(--stack-gap); padding-inline: var(--page-margin); }
+
+  @media (min-width: 640px) {
+    .advantages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trust, .steps, .contacts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .emotion-media :global(img) { aspect-ratio: 16 / 9; }
+    .cta { flex-direction: row; }
+  }
+
+  /* 2026-11-28: чотири колонки тут вузькі для «Ексклюзивність», лише UA: заголовки 20 px. */
+  @media (min-width: 1024px) and (max-width: 1139.98px) {
+    :global(html:lang(uk)) .advantages h3 { font-size: 1.25rem; line-height: 1.625rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .advantages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .contacts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Текст ліворуч поверх темної частини кадру (рукав). */
+    .emotion { display: grid; }
+    .emotion-media, .emotion-text { grid-area: 1 / 1; }
+    .emotion-text {
+      z-index: 1;
+      align-self: center;
+      justify-self: start;
+      max-width: 42%;
+      padding-inline: max(var(--page-margin), calc((100vw - var(--content-max)) / 2)) 0;
+    }
+  }
+</style>

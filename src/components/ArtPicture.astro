@@ -1,0 +1,16 @@
+---
+// Кадр із двома обрізками: 4:5 до 640 px, 16:9 далі (05-image-specs.md, 2).
+// Hero показує 4:5 і на планшеті, тому межу та sizes можна задати.
+import { picture } from '../lib/site.js';
+const { id, alt, priority = false, tallUpTo = 639, tallSizes = '100vw' } = Astro.props;
+const wide = picture(id);
+const tall = picture(id, '-4x5');
+const narrow = `(max-width: ${tallUpTo}px)`;
+---
+<picture>
+  <source media={narrow} type="image/avif" srcset={tall.avif} sizes={tallSizes} />
+  <source media={narrow} type="image/webp" srcset={tall.webp} sizes={tallSizes} />
+  <source type="image/avif" srcset={wide.avif} sizes="100vw" />
+  <source type="image/webp" srcset={wide.webp} sizes="100vw" />
+  <img src={wide.src} alt={alt} width={wide.width} height={wide.height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding={priority ? 'auto' : 'async'} />
+</picture>

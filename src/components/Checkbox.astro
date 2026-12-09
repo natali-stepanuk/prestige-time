@@ -1,0 +1,8 @@
+---
+// 04-tokens.md, 8.4. На сторінках першої версії не використовується.
+const { label, error = false, ...rest } = Astro.props;
+---
+<label class="checkbox text-body">
+  <input type="checkbox" aria-invalid={error ? 'true' : undefined} {...rest} />
+  <span>{label}</span>
+</label>

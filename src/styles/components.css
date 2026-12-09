@@ -1,0 +1,311 @@
+/* Спільні керувальні елементи: docs/04-tokens.md, розділи 8.1–8.6.
+   Атрибут data-state (hover | focus | active) показує стан у локальному каталозі. */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] { display: none !important; }
+
+[data-state~="focus"] { outline: var(--border-focus); outline-offset: 2px; }
+
+/* ---- Кнопки (8.1) ---- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  min-width: 140px;
+  padding: 0 var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.btn-primary { background: var(--accent); color: var(--ink-inverse); }
+.btn-primary:hover, .btn-primary[data-state~="hover"] { background: var(--accent-hover); color: var(--ink-inverse); }
+.btn-primary:active, .btn-primary[data-state~="active"] { background: var(--accent-pressed); }
+
+.btn-secondary { border-color: var(--line-control); }
+.btn-secondary:hover, .btn-secondary[data-state~="hover"] { border-color: var(--line-control-hover); color: var(--accent-hover); }
+.btn-secondary:active, .btn-secondary[data-state~="active"] { border-color: var(--accent-pressed); color: var(--accent-pressed); }
+
+.btn-ghost {
+  min-width: var(--tap-target);
+  padding-inline: var(--space-2);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.btn-ghost:hover, .btn-ghost[data-state~="hover"] { color: var(--accent-hover); text-decoration-color: currentColor; }
+.btn-ghost:active, .btn-ghost[data-state~="active"] { color: var(--accent-pressed); }
+
+/* Фокус (04-tokens.md, 3 і 8.1): primary й secondary з відступом 4 px. */
+.btn-primary:focus-visible, .btn-primary[data-state~="focus"],
+.btn-secondary:focus-visible, .btn-secondary[data-state~="focus"] { outline-offset: var(--space-1); }
+
+/* Ghost: компактний контур довкола напису й підкреслення, навіть якщо кнопка розтягнута;
+   зона натискання лишається повною. Знизу запас більший, бо там підкреслення. */
+.btn-ghost .btn-label { position: relative; }
+.btn-ghost:focus-visible, .btn-ghost[data-state~="focus"] { outline: none; }
+.btn-ghost:focus-visible .btn-label::before, .btn-ghost[data-state~="focus"] .btn-label::before {
+  content: "";
+  position: absolute;
+  /* 2 px і 1 px: оптичне вирівнювання за великими літерами. */
+  top: calc(-1 * var(--space-1) - 2px);
+  right: calc(-1 * var(--space-2) - 1px);
+  bottom: calc(-1 * var(--space-3) + 1px);
+  left: calc(-1 * var(--space-2) - 1px);
+  border-radius: var(--radius-sm);
+  outline: var(--border-focus);
+  outline-offset: 2px;
+  pointer-events: none;
+}
+
+/* Малий розмір: видима висота 40, зона дотику 44. */
+.btn-sm { min-height: var(--control-height-sm); }
+.btn-sm::after { content: ""; position: absolute; inset: -3px 0; }
+
+/* На всю ширину: на вузькому телефоні може мати 2 рядки (5.3). */
+.btn-block { width: 100%; white-space: normal; padding-block: var(--space-2); padding-inline: var(--space-4); }
+
+.btn:disabled, .btn[aria-disabled="true"] { cursor: default; }
+.btn-primary:disabled, .btn-primary[aria-disabled="true"] { background: var(--surface-raised); color: var(--ink-disabled); }
+.btn-secondary:disabled, .btn-secondary[aria-disabled="true"] { border-color: var(--line-strong); color: var(--ink-disabled); }
+.btn-ghost:disabled, .btn-ghost[aria-disabled="true"] { color: var(--ink-disabled); }
+/* Очікування: фон як у disabled, але напис і кільце читабельні (ink-muted). */
+.btn-primary[aria-busy="true"] { background: var(--surface-raised); color: var(--ink-muted); }
+
+/* Кільце очікування 16 px: єдиний дозволений цикл (07-motion.md, А-6). */
+.spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+}
+
+/* ---- Іконкова кнопка ---- */
+.icon-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  padding: 0;
+  border: var(--border-control);
+  border-radius: var(--radius-full);
+  background: var(--canvas);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+.icon-btn:hover, .icon-btn[data-state~="hover"] { border-color: var(--line-control-hover); color: var(--accent-hover); }
+.icon-btn:active, .icon-btn[data-state~="active"] { border-color: var(--accent-pressed); color: var(--accent-pressed); }
+.icon-btn:disabled, .icon-btn[aria-disabled="true"] { border-color: var(--line-strong); color: var(--ink-disabled); cursor: default; }
+
+/* ---- Посилання (8.2) ---- */
+/* Радіус контуру фокуса 4 px (половина radius-sm): текстові посилання, навігація, мова. */
+a:not(.btn):focus-visible, .link[data-state~="focus"], .nav-link[data-state~="focus"] { border-radius: calc(var(--radius-sm) / 2); }
+.skip-link:focus-visible { border-radius: var(--radius-sm); }
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.link:hover, .link[data-state~="hover"] { color: var(--accent-hover); text-decoration-thickness: 2px; }
+.link:active, .link[data-state~="active"] { color: var(--accent-pressed); }
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  min-width: var(--tap-target);
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.nav-link > span { border-bottom: 1px solid transparent; }
+.nav-link:hover, .nav-link[data-state~="hover"], .nav-link[aria-current] { color: var(--ink); }
+.nav-link:hover > span, .nav-link[data-state~="hover"] > span, .nav-link[aria-current] > span { border-bottom-color: var(--accent); }
+.nav-link:active, .nav-link[data-state~="active"] { color: var(--accent); }
+
+/* ---- Поля (8.3) ---- */
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.field-label.text-caption { color: var(--ink-muted); }
+.control {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+textarea.control { min-height: var(--space-9); padding-block: var(--space-3); resize: vertical; }
+.control::placeholder { color: var(--ink-subtle); }
+.control:hover, .control[data-state~="hover"] { border-color: var(--line-control-hover); }
+.control:focus, .control[data-state~="focus"] { border: var(--border-control-active); outline: var(--border-focus); outline-offset: 2px; }
+.control[aria-invalid="true"] { border: 2px solid var(--danger); }
+.control:disabled { border-color: var(--line-strong); color: var(--ink-disabled); }
+.control:disabled::placeholder { color: var(--ink-disabled); }
+.field-hint, .field-error { margin: 0; }
+/* Під полем зарезервовано рядок, щоб макет не стрибав. */
+.field-error { display: flex; gap: var(--space-1); min-height: 1.125rem; }
+.field-error.text-caption { color: var(--danger); }
+.field-error svg { flex: none; }
+
+/* Селект: базово рідний; де браузер уміє, список оформлюється за 8.4. */
+select.control { cursor: pointer; }
+@supports (appearance: base-select) {
+  select.control, select.control::picker(select) { appearance: base-select; }
+  select.control { display: flex; align-items: center; justify-content: space-between; }
+  /* Шеврон справа (8.4) замість стандартного трикутника. */
+  select.control::picker-icon {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  select.control::picker(select) {
+    padding: var(--space-1);
+    border: var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-modal);
+  }
+  select.control option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: 0 var(--space-3);
+    background: var(--surface-raised);
+    color: var(--ink);
+  }
+  select.control option:checked { color: var(--accent); }
+  select.control option:focus-visible { outline: var(--border-focus); outline-offset: -2px; }
+}
+
+/* ---- Чекбокс (8.4) ---- */
+.checkbox { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-target); cursor: pointer; }
+.checkbox input {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: var(--border-control);
+  border-radius: calc(var(--radius-sm) / 2);
+  background: var(--surface-raised);
+  cursor: inherit;
+}
+.checkbox input:checked { border-color: var(--accent); background: var(--accent); }
+.checkbox input:checked::after {
+  content: "";
+  width: 6px;
+  height: 12px;
+  border: solid var(--ink-inverse);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.checkbox input[aria-invalid="true"] { border-color: var(--danger); }
+.checkbox:has(input:disabled) { color: var(--ink-disabled); cursor: default; }
+.checkbox input:disabled { border-color: var(--line-strong); }
+.checkbox input:checked:disabled { background: var(--surface-raised); }
+.checkbox input:checked:disabled::after { border-color: var(--ink-disabled); }
+
+/* ---- Сегментований перемикач (8.5) ---- */
+.segmented {
+  display: inline-flex;
+  max-width: 100%;
+  border: var(--border-control);
+  border-radius: var(--radius-full);
+}
+.segment {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  min-width: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+.segment:hover, .segment[data-state~="hover"] { color: var(--ink); }
+.segment[aria-pressed="true"] { background: var(--accent); color: var(--ink-inverse); }
+/* Обраний позначено не лише кольором: галочка. */
+.segment .tick { display: none; }
+.segment[aria-pressed="true"] .tick { display: block; }
+
+/* ≤ 360 px: замість галочки внутрішній контур із золотим краєм навколо. */
+@media (max-width: 360px) {
+  .segmented { display: flex; width: 100%; }
+  .segment { flex: 1 0 auto; padding: 0 var(--space-3); }
+  .segment .tick, .segment[aria-pressed="true"] .tick { display: none; }
+  .segment[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: var(--space-1);
+    border: 2px solid var(--ink-inverse);
+    border-radius: var(--radius-full);
+  }
+}
+/* Якщо сегменти не вміщуються в ряд, скрипт додає is-stacked: стовпець на всю ширину. */
+.segmented.is-stacked { display: flex; flex-direction: column; width: 100%; border-radius: var(--radius-lg); }
+.segmented.is-stacked .segment { width: 100%; }
+
+/* ---- Бейдж (8.6) ---- */
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-control);
+  border-radius: var(--radius-full);
+}
+
+/* Поки відкритий діалог, сторінка під ним не прокручується. */
+html:has(dialog[open]) { overflow: hidden; }

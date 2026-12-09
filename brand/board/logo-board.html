@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige Time — дошка логотипа (3.3, допоміжний матеріал)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0a09; --surface:#151210; --line:#2a2520; --text:#efe9df; --muted:#8f887c; --gold:#c9aa6c; --silver:#c9c2b6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#050505; color:#cfcfcf; font:15px/1.5 Inter, system-ui, sans-serif; }
+  .intro, .dir { max-width:1100px; margin:0 auto; padding:0 24px; }
+  .intro { padding-top:40px; }
+  .intro h1 { font:500 20px/1.3 Inter, sans-serif; margin:0 0 8px; color:#fff; }
+  .intro p { margin:0 0 6px; color:#a8a8a8; max-width:72ch; }
+  .intro .note { color:var(--gold); }
+  .dir { margin-top:32px; }
+  .frame { background:var(--bg); border:1px solid var(--line); border-radius:2px; overflow:hidden; }
+  .label { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 28px; border-bottom:1px solid var(--line); font:500 12px/1.4 Inter; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .label b { color:var(--gold); font-weight:500; }
+  .hero { display:flex; align-items:center; justify-content:center; min-height:260px; padding:48px 28px;
+          background:radial-gradient(60% 90% at 50% 50%, rgba(201,170,108,.10) 0%, transparent 65%), linear-gradient(180deg,var(--bg),var(--surface)); }
+  .hero svg { max-width:100%; height:auto; }
+  .row { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
+  .cell { padding:22px 20px 18px; border-left:1px solid var(--line); display:flex; flex-direction:column; gap:14px; align-items:flex-start; justify-content:space-between; min-height:130px; }
+  .cell:first-child { border-left:0; }
+  .cell h3 { margin:0; font:500 11px/1 Inter; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .nav { display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 28px; border-top:1px solid var(--line); background:#0b0a09; }
+  .nav span { font:400 13px/1 Inter; letter-spacing:.12em; text-transform:uppercase; color:var(--silver); margin-left:26px; }
+  .nav .links { display:flex; }
+  .verdict { padding:18px 28px; border-top:1px solid var(--line); font:14px/1.55 Inter; color:var(--silver); }
+  .verdict b { color:var(--text); font-weight:500; }
+  .serif { font-family:'Playfair Display', serif; }
+  @media (max-width:780px) { .row { grid-template-columns:1fr 1fr; } .cell:nth-child(3) { border-left:0; } .nav .links { display:none; } }
+</style>
+</head>
+<body>
+
+<!-- Символи. Текст у SVG тут лише для порівняння; у фінальних файлах літери стануть контурами (paths). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Монограма PT: P і T ділять верхню лінію (одна горизонталь), коло = циферблат, крапка = позначка «12» -->
+    <symbol id="mono" viewBox="-40 -40 80 80">
+      <circle cx="0" cy="0" r="36" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <g transform="translate(-6 1)" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter">
+        <path d="M-18 20 V-18 H-8 A8 8 0 0 1 -8 -2 H-18"/>
+        <path d="M-18 -18 H30 M12 -18 V20"/>
+      </g>
+      <circle cx="0" cy="-36" r="2.6" fill="var(--bg)"/>
+      <circle cx="0" cy="-36" r="1.5" fill="currentColor"/>
+    </symbol>
+    <!-- Те саме без кола, для малих розмірів -->
+    <symbol id="mono-bare" viewBox="-30 -26 60 52">
+      <g transform="translate(-6 0)" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter">
+        <path d="M-18 22 V-20 H-8 A8.5 8.5 0 0 1 -8 -3 H-18"/>
+        <path d="M-18 -20 H30 M12 -20 V22"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Prestige Time — дошка логотипа (3.3)</h1>
+  <p>Допоміжний матеріал для порівняння трьох напрямків. Це <b>не</b> фінальні файли: літери тут набрані шрифтом Playfair Display, а в обраному варіанті ми перетворимо їх на контури SVG.</p>
+  <p class="note">Нічого не затверджено. Шрифти ще не затверджені: Playfair використано лише як улюблений напрямок. Кольори — затверджена палітра «Champagne».</p>
+  <p>Шрифти підвантажуються з Google Fonts, потрібен інтернет.</p>
+</div>
+
+<!-- A. НАПИС -->
+<section class="dir">
+  <div class="frame">
+    <div class="label"><span><b>A</b> · Напис (wordmark)</span><span>лише літери, без знака</span></div>
+    <div class="hero">
+      <svg viewBox="0 0 640 120" width="640" role="img" aria-label="Prestige Time">
+        <text x="320" y="60" text-anchor="middle" class="serif" font-size="58" font-weight="400" letter-spacing="9" fill="#c9aa6c">PRESTIGE</text>
+        <line x1="220" y1="82" x2="420" y2="82" stroke="#6b5a3a" stroke-width="1"/>
+        <text x="320" y="110" text-anchor="middle" class="serif" font-size="22" font-weight="400" letter-spacing="19" fill="#c9c2b6">TIME</text>
+      </svg>
+    </div>
+    <div class="row">
+      <div class="cell"><h3>У шапці</h3>
+        <svg viewBox="0 0 210 22" height="22"><text x="0" y="17" class="serif" font-size="17" letter-spacing="3.4" fill="#c9aa6c">PRESTIGE <tspan fill="#c9c2b6">TIME</tspan></text></svg></div>
+      <div class="cell"><h3>24 px</h3>
+        <svg viewBox="0 0 210 22" height="14"><text x="0" y="17" class="serif" font-size="17" letter-spacing="3.4" fill="#c9aa6c">PRESTIGE <tspan fill="#c9c2b6">TIME</tspan></text></svg></div>
+      <div class="cell"><h3>Іконка (сайт, фавікон)</h3>
+        <svg viewBox="0 0 64 64" width="48" height="48"><rect width="64" height="64" fill="#151210" stroke="#2a2520"/><text x="32" y="43" text-anchor="middle" class="serif" font-size="30" fill="#c9aa6c">P</text></svg></div>
+      <div class="cell"><h3>Одноколірний</h3>
+        <svg viewBox="0 0 210 22" height="22"><text x="0" y="17" class="serif" font-size="17" letter-spacing="3.4" fill="#c9aa6c">PRESTIGE TIME</text></svg></div>
+    </div>
+    <div class="nav"><svg viewBox="0 0 210 22" height="20"><text x="0" y="17" class="serif" font-size="17" letter-spacing="3.4" fill="#c9aa6c">PRESTIGE <tspan fill="#c9c2b6">TIME</tspan></text></svg>
+      <div class="links"><span>Колекція</span><span>Чому Prestige Time</span><span>Контакти</span></div></div>
+    <div class="verdict"><b>Плюси:</b> найспокійніший і найтихіший, добре читається, не потребує пояснень. <b>Мінуси:</b> без знака; іконка для вкладки браузера — лише літера P, менш упізнавана. Схожий на багато розкішних брендів.</div>
+  </div>
+</section>
+
+<!-- B. МОНОГРАМА -->
+<section class="dir">
+  <div class="frame">
+    <div class="label"><span><b>B</b> · Монограма PT</span><span>знак у колі-циферблаті</span></div>
+    <div class="hero">
+      <svg width="180" height="180" style="color:#c9aa6c"><use href="#mono"/></svg>
+    </div>
+    <div class="row">
+      <div class="cell"><h3>У шапці (48 px)</h3><svg width="48" height="48" style="color:#c9aa6c"><use href="#mono"/></svg></div>
+      <div class="cell"><h3>24 px</h3><svg width="24" height="24" style="color:#c9aa6c"><use href="#mono"/></svg></div>
+      <div class="cell"><h3>Іконка (без кола)</h3>
+        <svg width="48" height="48" viewBox="0 0 64 64"><rect width="64" height="64" fill="#151210" stroke="#2a2520"/><svg x="10" y="12" width="44" height="40" style="color:#c9aa6c"><use href="#mono-bare"/></svg></svg></div>
+      <div class="cell"><h3>Одноколірний (срібло)</h3><svg width="48" height="48" style="color:#c9c2b6"><use href="#mono"/></svg></div>
+    </div>
+    <div class="nav"><svg width="40" height="40" style="color:#c9aa6c"><use href="#mono"/></svg>
+      <div class="links"><span>Колекція</span><span>Чому Prestige Time</span><span>Контакти</span></div></div>
+    <div class="verdict"><b>Плюси:</b> впізнаваний знак, чудова іконка, коло натякає на циферблат, а крапка — на позначку «12». P і T мають спільну лінію. <b>Мінуси:</b> без назви бренд не читається, потрібен напис поруч; потрібно довести пропорції.</div>
+  </div>
+</section>
+
+<!-- C. ПОЄДНАННЯ -->
+<section class="dir">
+  <div class="frame">
+    <div class="label"><span><b>C</b> · Поєднання</span><span>монограма + напис</span></div>
+    <div class="hero">
+      <svg viewBox="0 0 520 110" width="520" role="img" aria-label="Prestige Time">
+        <svg x="0" y="5" width="100" height="100" style="color:#c9aa6c"><use href="#mono"/></svg>
+        <line x1="124" y1="22" x2="124" y2="88" stroke="#3a3228" stroke-width="1"/>
+        <text x="148" y="60" class="serif" font-size="40" letter-spacing="6" fill="#c9aa6c">PRESTIGE</text>
+        <text x="149" y="90" class="serif" font-size="19" letter-spacing="15.5" fill="#c9c2b6">TIME</text>
+      </svg>
+    </div>
+    <div class="row">
+      <div class="cell"><h3>У шапці</h3>
+        <svg viewBox="0 0 330 44" height="40"><svg x="0" y="0" width="44" height="44" style="color:#c9aa6c"><use href="#mono"/></svg><text x="58" y="21" class="serif" font-size="17" letter-spacing="3" fill="#c9aa6c">PRESTIGE</text><text x="58" y="38" class="serif" font-size="9" letter-spacing="6.6" fill="#c9c2b6">TIME</text></svg></div>
+      <div class="cell"><h3>24 px — лише знак</h3><svg width="24" height="24" style="color:#c9aa6c"><use href="#mono"/></svg></div>
+      <div class="cell"><h3>Іконка</h3>
+        <svg width="48" height="48" viewBox="0 0 64 64"><rect width="64" height="64" fill="#151210" stroke="#2a2520"/><svg x="10" y="12" width="44" height="40" style="color:#c9aa6c"><use href="#mono-bare"/></svg></svg></div>
+      <div class="cell"><h3>Одноколірний</h3>
+        <svg viewBox="0 0 330 44" height="40" style="color:#c9aa6c"><svg x="0" y="0" width="44" height="44"><use href="#mono"/></svg><text x="58" y="21" class="serif" font-size="17" letter-spacing="3" fill="currentColor">PRESTIGE</text><text x="58" y="38" class="serif" font-size="9" letter-spacing="6.6" fill="currentColor">TIME</text></svg></div>
+    </div>
+    <div class="nav"><svg viewBox="0 0 330 44" height="38"><svg x="0" y="0" width="44" height="44" style="color:#c9aa6c"><use href="#mono"/></svg><text x="58" y="21" class="serif" font-size="17" letter-spacing="3" fill="#c9aa6c">PRESTIGE</text><text x="58" y="38" class="serif" font-size="9" letter-spacing="6.6" fill="#c9c2b6">TIME</text></svg>
+      <div class="links"><span>Колекція</span><span>Чому Prestige Time</span><span>Контакти</span></div></div>
+    <div class="verdict"><b>Плюси:</b> найгнучкіший: повний логотип у шапці й футері, знак окремо — на мобільному, фавіконі, у кейсі. Зберігає золото+срібло зі старого напису. <b>Мінуси:</b> найбільше елементів, тож треба стежити за стриманістю.</div>
+  </div>
+</section>
+
+<div class="intro" style="padding-bottom:48px">
+  <p>Усі три мають спільну основу: Playfair-напис у золоті й сріблі та тонка лінія. Різниця в тому, чи є знак.</p>
+</div>
+
+</body>
+</html>

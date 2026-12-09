@@ -1,0 +1,79 @@
+---
+// Шапка (04-tokens.md, 9.3). preview: статичний зразок для каталогу без поведінки.
+import Button from './Button.astro';
+import Brands from './Brands.astro';
+import IconButton from './IconButton.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import MobileMenu from './MobileMenu.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang, route = '/', current, preview = false, scrolled = false } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  ['collection', path(lang, '/collection')],
+  ['why', `${path(lang, '/')}#why`],
+  ['contacts', `${path(lang, '/')}#contacts`],
+];
+---
+<header class:list={['site-header', preview && 'is-preview', scrolled && 'is-scrolled']} data-header={preview ? undefined : ''}>
+  <div class="container bar">
+    <a class="home" href={path(lang, '/')} aria-label={t('common.logoHome')}><Logo /></a>
+    <nav class="main-nav" aria-label={t('common.mainNav')}>
+      <ul>
+        {links.map(([key, href]) => (
+          <li>
+            <a class="nav-link text-label" href={href} aria-current={current === key ? (key === 'collection' ? 'page' : 'true') : undefined}>
+              <span><Brands lang={lang} text={t(`common.nav.${key}`)} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="tools">
+      <LangSwitch lang={lang} route={route} />
+      <Button size="sm" data-consult data-header-consult aria-haspopup="dialog">{t('common.consultation')}</Button>
+    </div>
+    <IconButton class="burger" icon="menu" label={t('common.menu.open')} aria-haspopup="dialog" data-menu-open={preview ? undefined : ''} />
+  </div>
+</header>
+{!preview && <MobileMenu lang={lang} route={route} links={links} current={current} />}
+{!preview && (
+  <noscript>
+    <nav class="container noscript-nav" aria-label={t('common.mainNav')}>
+      {links.map(([key, href]) => <a class="nav-link text-label" href={href}><span><Brands lang={lang} text={t(`common.nav.${key}`)} /></span></a>)}
+    </nav>
+  </noscript>
+)}
+<script>
+  import '../scripts/header.js';
+</script>
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header {
+      transition: background-color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+    }
+  }
+  .site-header.is-scrolled { border-bottom: var(--border-hairline); background: var(--canvas); }
+  .site-header.is-preview { position: relative; z-index: 0; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); height: var(--header-height); }
+  .home { display: inline-flex; flex: none; align-items: center; min-height: var(--tap-target); }
+  .main-nav, .tools { display: none; }
+  .noscript-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+  /* Меню до 1199 px включно, повна навігація від 1200 px (04-tokens.md, 9.3). */
+  @media (min-width: 1200px) {
+    .main-nav { display: block; }
+    .main-nav ul { display: flex; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+    .tools { display: flex; flex: none; align-items: center; gap: var(--space-5); }
+    .bar :global(.burger) { display: none; }
+    .noscript-nav { display: none; }
+  }
+</style>

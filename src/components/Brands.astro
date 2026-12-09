@@ -1,0 +1,7 @@
+---
+// Англійські назви в українському тексті отримують lang="en" (06-i18n-rules.md, 3.1).
+const { lang, text } = Astro.props;
+const names = /(Prestige Time|The Six Hours|Time worth keeping\.|Limited)/;
+const parts = lang === 'uk' ? text.split(names) : [text];
+---
+{parts.map((part) => (names.test(part) && lang === 'uk' ? <span lang="en">{part}</span> : part))}

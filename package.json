@@ -1,0 +1,24 @@
+{
+  "name": "prestige-time",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev",
+    "prebuild": "npm run check",
+    "build": "node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview",
+    "build:seo-test": "node scripts/astro.mjs build --seo-test",
+    "check": "node scripts/check-i18n.mjs && node scripts/check-tokens.mjs && node scripts/check-fonts.mjs",
+    "images": "node scripts/images.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}

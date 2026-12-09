@@ -1,0 +1,138 @@
+---
+// Hero головної (07-responsive.md, 3.1). Темна завіса над фото — M1 (07-motion.md, 3.1).
+// Порядок у коді: заголовок → фото → решта (Р-2).
+import ArtPicture from './ArtPicture.astro';
+import Button from './Button.astro';
+import { useTranslations } from '../i18n/index.js';
+import { path } from '../lib/site.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="head">
+    <p class="text-overline" lang="en">{t('home.hero.overline')}</p>
+    <h1 class="text-display" id="hero-title" lang="en">{t('home.hero.title')}</h1>
+  </div>
+  <div class="media">
+    <ArtPicture id="hero-01" alt={t('alt.hero-01')} priority tallUpTo={1023.98} tallSizes="(min-width: 640px) 45vw, 60vw" />
+  </div>
+  <div class="body">
+    <p class="subtitle text-body-lg">{t('home.hero.subtitle')}</p>
+    <div class="actions">
+      <Button data-consult aria-haspopup="dialog">{t('common.consultation')}</Button>
+      <Button variant="secondary" href={path(lang, '/collection')}>{t('home.hero.explore')}</Button>
+    </div>
+    <p class="text-caption">{t('home.hero.trust')}</p>
+  </div>
+  <script is:inline>
+    // M1: завіса рушає, коли фото завантажене й декодоване та вже є на екрані.
+    // Вбудований у сторінку, щоб не залежати від завантаження інших скриптів.
+    (() => {
+      const hero = document.currentScript.parentElement;
+      const image = hero.querySelector('img');
+      const loaded = image.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            image.addEventListener('load', resolve, { once: true });
+            image.addEventListener('error', resolve, { once: true });
+          });
+      loaded
+        .then(() => image.decode().catch(() => {}))
+        .then(() => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-ready'))));
+    })();
+  </script>
+</section>
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "media" "body";
+    row-gap: var(--stack-gap);
+    padding-top: var(--stack-gap);
+  }
+  .head, .body { display: flex; flex-direction: column; gap: var(--stack-gap); min-width: 0; padding-inline: var(--page-margin); }
+  .head { grid-area: head; }
+  .body { grid-area: body; }
+  .media { grid-area: media; min-width: 0; }
+  /* Годинник на 12 % менший (2026-11-26). Нижня петля ремінця в кадрі впритул до краю,
+     тому знизу м'яке затухання ховає зріз. Смартфон 60 % ширини, планшет на 25 % менший
+     за попередній розмір (2026-11-28): композиція компактніша. */
+  .media :global(img) {
+    display: block;
+    width: 60%;
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    mask-image: linear-gradient(to bottom, #000 94%, transparent);
+  }
+  /* M1: завіса лежить лише над фото, не перехоплює кліки; без руху її немає. */
+  @media (prefers-reduced-motion: no-preference) {
+    .media { position: relative; overflow: hidden; }
+    .media::after {
+      content: "";
+      position: absolute;
+      /* Удвічі ширша за кадр: ліва половина дає м’який край, права накриває фото. */
+      inset: 0 0 0 -100%;
+      background: var(--curtain-image);
+      pointer-events: none;
+      animation: curtain var(--duration-reveal) var(--ease-in-out) both;
+    }
+    /* Рух чекає, доки фото готове (скрипт нижче). Без скриптів не чекає, щоб кадр не лишився темним. */
+    @media (scripting: enabled) {
+      .hero:not(.is-ready) .media::after { animation-play-state: paused; }
+    }
+    @keyframes curtain { to { transform: translateX(100%); opacity: 0; visibility: hidden; } }
+  }
+  p, h1 { margin: 0; }
+  .subtitle { color: var(--ink-muted); }
+  .actions { display: flex; flex-direction: column; gap: var(--control-gap); }
+
+  /* Планшет: заголовок, годинник, кнопки одним стовпцем по центру. */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .head, .body { align-items: center; text-align: center; }
+    .media :global(img) { width: calc(.75 * clamp(15rem, calc((100svh - var(--header-height)) * .5), 60%)); }
+    .actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  }
+
+  @media (min-width: 1024px) {
+    /* Текст ліворуч поверх темної частини кадру. Кадр видно цілим і не вищим за вікно (Р-3);
+       якщо текст не вміщується, hero росте, нічого не ховається. */
+    .hero {
+      grid-template-areas: none;
+      grid-template-rows: 1fr auto auto 1fr;
+      row-gap: var(--stack-gap);
+      padding-top: 0;
+    }
+    .actions { flex-direction: row; flex-wrap: wrap; }
+    .media {
+      grid-area: 1 / 1 / -1 / -1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(56.25vw, calc(100svh - var(--header-height)));
+    }
+    .media :global(picture) { display: block; }
+    .media :global(img) {
+      width: 88%;
+      height: calc(.88 * min(56.25vw, calc(100svh - var(--header-height))));
+      margin: 0 var(--space-8) 0 auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      object-position: right center;
+    }
+    .head, .body {
+      z-index: 1;
+      grid-column: 1;
+      justify-self: start;
+      max-width: 55%;
+      padding-inline: max(var(--page-margin), calc((100vw - var(--content-max)) / 2)) 0;
+    }
+    .head { grid-row: 2; }
+    .body { grid-row: 3; }
+  }
+
+  @media (min-width: 1440px) {
+    .media :global(img) { margin-right: var(--space-9); }
+  }
+</style>

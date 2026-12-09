@@ -1,0 +1,46 @@
+---
+// Сітка колекції з фільтром, лічильником і порожнім станом.
+import Filter from './Filter.astro';
+import ModelCard from './ModelCard.astro';
+import EmptyState from './EmptyState.astro';
+import { useTranslations } from '../i18n/index.js';
+import { fill, models, plural } from '../lib/site.js';
+const { lang, idPrefix = 'grid', heading, eagerCount = 0 } = Astro.props;
+const t = useTranslations(lang);
+const count = plural(t, lang, 'filter.count');
+const initial = fill(count[new Intl.PluralRules(lang).select(models.length)], { n: models.length });
+---
+<div class="model-grid" data-model-grid data-lang={lang} data-count={JSON.stringify(count)}>
+  <div class="toolbar">
+    <div class="toolbar-filter"><Filter lang={lang} /></div>
+    <p class="count text-caption" role="status" data-count-text>{initial}</p>
+  </div>
+  <ul class="cards">
+    {models.map((model, i) => <li><ModelCard lang={lang} model={model} idPrefix={idPrefix} heading={heading} eager={i < eagerCount} /></li>)}
+  </ul>
+  <EmptyState lang={lang} hidden />
+</div>
+<script>
+  import '../scripts/model-grid.js';
+</script>
+<style>
+  .model-grid { display: flex; flex-direction: column; gap: var(--section-inner-gap); }
+  .toolbar { display: flex; flex-direction: column; gap: var(--stack-gap); }
+  .count { margin: 0; }
+  /* Смартфон: фільтр на всю ширину, лічильник під ним (07-responsive.md, 5.1). */
+  @media (max-width: 639.98px) {
+    .toolbar-filter :global(.segmented) { display: flex; width: 100%; }
+    .toolbar-filter :global(.segment) { flex: 1 0 auto; }
+  }
+  /* grid-auto-rows: усі картки однакової висоти, хоч характеристики займають 1 чи 2 рядки. */
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--grid-gap); margin: 0; padding: 0; list-style: none; }
+  .cards li { min-width: 0; isolation: isolate; }
+  @media (min-width: 640px) {
+    .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    .toolbar-filter { flex: 0 1 28rem; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

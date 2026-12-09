@@ -1,0 +1,110 @@
+/* Таблиця 5.2 docs/04-tokens.md. Мобільний розмір до 640 px, десктопний від 1024 px,
+   між ними плавна зміна (clamp). Розміри в rem, тому масштабуються з налаштувань браузера. */
+
+:root {
+  --fluid: calc((100vw - 640px) / 384);
+}
+
+.text-display, .text-h1, .text-h2, .text-h3, .text-quote, .text-number {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+}
+
+.text-h4 {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-medium);
+}
+
+.text-body-lg, .text-body, .text-body-sm, .text-caption {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+}
+
+.text-label, .text-overline {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+}
+
+.text-display {
+  font-size: clamp(2.5rem, calc(2.5rem + 32 * var(--fluid)), 4.5rem);
+  line-height: clamp(2.75rem, calc(2.75rem + 32 * var(--fluid)), 4.75rem);
+}
+.text-h1 {
+  font-size: clamp(2.25rem, calc(2.25rem + 20 * var(--fluid)), 3.5rem);
+  line-height: clamp(2.625rem, calc(2.625rem + 20 * var(--fluid)), 3.875rem);
+}
+.text-h2 {
+  font-size: clamp(1.75rem, calc(1.75rem + 12 * var(--fluid)), 2.5rem);
+  line-height: clamp(2.125rem, calc(2.125rem + 12 * var(--fluid)), 2.875rem);
+}
+.text-h3, .text-number {
+  font-size: clamp(1.5rem, calc(1.5rem + 4 * var(--fluid)), 1.75rem);
+  line-height: clamp(1.875rem, calc(1.875rem + 4 * var(--fluid)), 2.125rem);
+}
+.text-h4 {
+  font-size: clamp(1.25rem, calc(1.25rem + 2 * var(--fluid)), 1.375rem);
+  line-height: clamp(1.625rem, calc(1.625rem + 2 * var(--fluid)), 1.75rem);
+}
+.text-quote {
+  font-size: clamp(1.375rem, calc(1.375rem + 10 * var(--fluid)), 2rem);
+  line-height: clamp(2rem, calc(2rem + 10 * var(--fluid)), 2.625rem);
+  font-style: italic;
+  color: var(--accent);
+}
+.text-number { font-variant-numeric: tabular-nums; }
+
+/* Менші числа (2026-11-28): характеристики вітрини нижче 1024 px. */
+.text-number-sm {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+/* Компактний блок на телефоні й планшеті: .compact-number набуває вигляду text-number-sm,
+   .compact-title — мобільного text-h4, .compact-caption — мобільного text-caption. */
+@media (max-width: 1023.98px) {
+  .text-number.compact-number { font-size: 1.125rem; line-height: 1.5rem; }
+  .text-h3.compact-title { font-size: 1.25rem; line-height: 1.625rem; font-weight: var(--weight-medium); }
+  .text-caption.compact-caption { font-size: 0.75rem; line-height: 1.0625rem; }
+}
+
+/* Великий числовий акцент (2026-11-26): 96 px на телефоні, 128 px від 1024 px. */
+.text-numeral {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  font-size: clamp(6rem, calc(6rem + 32 * var(--fluid)), 8rem);
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  color: var(--accent);
+}
+
+.text-body-lg {
+  font-size: clamp(1.125rem, calc(1.125rem + 2 * var(--fluid)), 1.25rem);
+  line-height: clamp(1.75rem, calc(1.75rem + 4 * var(--fluid)), 2rem);
+}
+.text-body {
+  font-size: clamp(1rem, calc(1rem + 1 * var(--fluid)), 1.0625rem);
+  line-height: clamp(1.625rem, calc(1.625rem + 2 * var(--fluid)), 1.75rem);
+}
+.text-body-sm {
+  font-size: clamp(0.875rem, calc(0.875rem + 1 * var(--fluid)), 0.9375rem);
+  line-height: clamp(1.3125rem, calc(1.3125rem + 1 * var(--fluid)), 1.375rem);
+}
+.text-caption {
+  font-size: clamp(0.75rem, calc(0.75rem + 1 * var(--fluid)), 0.8125rem);
+  line-height: clamp(1.0625rem, calc(1.0625rem + 1 * var(--fluid)), 1.125rem);
+  color: var(--ink-subtle);
+}
+.text-label {
+  font-size: clamp(0.8125rem, calc(0.8125rem + 1 * var(--fluid)), 0.875rem);
+  line-height: 1.125rem;
+  letter-spacing: var(--tracking-caps);
+}
+.text-overline {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: var(--tracking-overline);
+  color: var(--accent);
+}

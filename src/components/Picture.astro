@@ -1,0 +1,38 @@
+---
+// Фото із заглушкою surface-raised і запасним виглядом у разі помилки (02-states.md, 7).
+import { splitNames } from '../lib/names.js';
+import { picture } from '../lib/site.js';
+const { id, kind = '', alt, sizes, ratio = '4 / 5', eager = false, fit = 'cover', broken = false } = Astro.props;
+const image = picture(id, kind);
+---
+<span class:list={['picture', broken && 'is-error']} style={`aspect-ratio: ${ratio}`}>
+  <picture>
+    {!broken && <source type="image/avif" srcset={image.avif} sizes={sizes} />}
+    {!broken && <source type="image/webp" srcset={image.webp} sizes={sizes} />}
+    <img src={broken ? '/images/missing.webp' : image.src} alt={alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" style={`object-fit: ${fit}`} />
+  </picture>
+  {alt && <span class="picture-fallback text-caption" aria-hidden="true"><span data-fallback-text>{splitNames(alt).map((part) => (part.en ? <span lang="en">{part.text}</span> : part.text))}</span></span>}
+</span>
+<script>
+  import '../scripts/picture.js';
+</script>
+<style is:global>
+  .picture {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-raised);
+  }
+  .picture picture, .picture img { display: block; width: 100%; height: 100%; }
+  .picture-fallback { display: none; }
+  .picture.is-error img { opacity: 0; }
+  .picture.is-error .picture-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    text-align: center;
+  }
+</style>

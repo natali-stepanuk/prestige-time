@@ -1,0 +1,66 @@
+---
+// Колекція (02-wireframes.md, 2; 07-responsive.md, 5.1): заголовок, фільтр, сітка, довіра.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Brands from './Brands.astro';
+import Button from './Button.astro';
+import ConsultModal from './ConsultModal.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import ModelGrid from './ModelGrid.astro';
+import { useTranslations } from '../i18n/index.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const route = '/collection';
+---
+<BaseLayout lang={lang} route={route} title={t('meta.collection.title')} description={t('meta.collection.description')}>
+  <Header slot="header" lang={lang} route={route} current="collection" />
+
+  <div class="container collection">
+    <div class="intro">
+      <p class="text-overline" lang="en">{t('common.limited')}</p>
+      <h1 class="text-h1"><Brands lang={lang} text={t('collection.title')} /></h1>
+      <p class="text-body-lg muted">{t('collection.description')}</p>
+    </div>
+
+    <!-- Перші три картки (ряд на десктопі) вантажаться без lazy (07-performance-budget.md). -->
+    <ModelGrid lang={lang} heading="h2" eagerCount={3} />
+
+    <div class="trust">
+      <p class="text-body-lg muted">{t('collection.trust')}</p>
+      <Button data-consult aria-haspopup="dialog">{t('common.consultation')}</Button>
+    </div>
+  </div>
+
+  <Fragment slot="after">
+    <Footer lang={lang} route={route} />
+    <ConsultModal lang={lang} />
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .collection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-inner-gap);
+    padding-block: var(--section-inner-gap) var(--section-gap);
+  }
+  .intro { display: flex; flex-direction: column; gap: var(--stack-gap); }
+  h1, p { margin: 0; }
+  /* Назва переходить на рядок цілою; ділиться, лише якщо сама не вміщується. */
+  h1 :global(span) { display: inline-block; max-width: 100%; }
+  .muted { max-width: var(--measure); color: var(--ink-muted); }
+  .trust {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap);
+    padding-top: var(--section-inner-gap);
+    border-top: var(--border-hairline);
+  }
+  @media (min-width: 640px) {
+    .trust { align-items: center; text-align: center; }
+  }
+  /* Десктоп (2026-11-26): увесь вміст ≈ на 18 % вужчий і по центру, на 1024 px без змін. */
+  @media (min-width: 1024px) {
+    .collection > :global(*) { width: min(100%, max(var(--catalog-min), var(--catalog-width))); margin-inline: auto; }
+  }
+</style>

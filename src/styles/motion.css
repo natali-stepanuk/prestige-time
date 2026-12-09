@@ -1,0 +1,41 @@
+/* Етап 8.5: рух за docs/07-motion.md. Базовий стиль статичний, зсуви лише без «reduce». */
+
+/* M11, M13, M9: вікна проявляються; там, де браузер не вміє, відкриваються миттєво.
+   Прозорість до 150 мс лишається і з «reduce» (07-motion.md, 6). */
+dialog.modal, dialog.menu, dialog.zoom {
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+}
+dialog.modal[open], dialog.menu[open], dialog.zoom[open] { opacity: 1; }
+@starting-style {
+  dialog.modal[open], dialog.menu[open], dialog.zoom[open] { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* M17: плавна прокрутка до якорів. */
+  html { scroll-behavior: smooth; }
+
+  dialog.modal, dialog.menu { transform: translateY(var(--space-2)); }
+  dialog.modal[open], dialog.menu[open] { transform: none; transition-duration: var(--duration-base); }
+  dialog.zoom[open] { transition-duration: var(--duration-base); transition-timing-function: var(--ease-in-out); }
+  @starting-style {
+    dialog.modal[open], dialog.menu[open] { transform: translateY(var(--space-2)); }
+  }
+
+  /* M12: висота змінюється миттєво, поля проявляються. */
+  [data-more]:not([hidden]) { animation: fade-in var(--duration-base) var(--ease-standard); }
+
+  /* M3: стан «чекає появи» задає лише reveal.js і лише блокам нижче екрана. */
+  /* Рухається вміст, а не сам блок: інакше якір з’їжджає під шапку. */
+  .reveal-wait > * { opacity: 0; transform: translateY(var(--space-5)); }
+  .reveal-in > * { transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out); }
+
+  /* M9: плавне наближення (не під час перетягування). */
+  [data-zoom-image].is-smooth { transition: transform var(--duration-base) var(--ease-in-out); }
+
+  @keyframes fade-in { from { opacity: 0; } }
+}

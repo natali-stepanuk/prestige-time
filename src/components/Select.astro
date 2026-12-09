@@ -1,0 +1,15 @@
+---
+// 04-tokens.md, 8.4. На мобільному браузер відкриває рідний список.
+import Icon from './Icon.astro';
+const { id, label, options, value, required = false, error, disabled = false, ...rest } = Astro.props;
+---
+<div class="field" data-field>
+  <label class="field-label text-caption" for={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+  <select id={id} class="control text-body" required={required} disabled={disabled} aria-invalid={error ? 'true' : undefined} aria-describedby={`${id}-error`} {...rest}>
+    {options.map((option) => <option value={option.value} selected={option.value === value} lang={option.lang}>{option.label}</option>)}
+  </select>
+  <p class="field-error text-caption" id={`${id}-error`}>
+    <span data-error-icon hidden={!error}><Icon name="alert" size={16} /></span>
+    <span data-error-text>{error}</span>
+  </p>
+</div>

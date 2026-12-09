@@ -1,0 +1,154 @@
+---
+// Сторінка моделі (02-wireframes.md, 3; 07-responsive.md, 5.2).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Brands from './Brands.astro';
+import Button from './Button.astro';
+import ConsultModal from './ConsultModal.astro';
+import Footer from './Footer.astro';
+import Gallery from './Gallery.astro';
+import Header from './Header.astro';
+import ModelCard from './ModelCard.astro';
+import { useTranslations } from '../i18n/index.js';
+import { models, path } from '../lib/site.js';
+const { lang, model } = Astro.props;
+const t = useTranslations(lang);
+const { slug, bracelet } = model;
+const name = t(`models.${slug}.name`);
+const route = `/collection/${slug}`;
+const spec = (key) => [
+  key === 'strap' && bracelet ? t('model.detailNames.bracelet') : t(`model.labels.${key}`),
+  t(`models.${slug}.specs.${key}`),
+];
+const keySpecs = ['case', 'movement', 'metal', 'strap'].map(spec);
+const fullSpecs = ['case', 'metal', 'dial', 'movement', 'water', 'strap', 'note'].map(spec);
+const trust = ['originality', 'warranty', 'service'];
+// Три наступні моделі за порядком колекції, по колу (07-responsive.md, 5.2.1).
+const at = models.findIndex((item) => item.slug === slug);
+const related = [1, 2, 3].map((step) => models[(at + step) % models.length]);
+---
+<BaseLayout lang={lang} route={route} title={`${name} — ${t('common.brand')}`} description={t(`models.${slug}.description`)}>
+  <Header slot="header" lang={lang} route={route} current="collection" />
+
+  <div class="container page">
+    <div class="top">
+      <nav class="crumbs text-caption" aria-label={t('model.breadcrumb')}>
+        <ol>
+          <li><a class="link" href={path(lang, '/collection')}>{t('common.nav.collection')}</a></li>
+          <li aria-current="page" lang="en">{name}</li>
+        </ol>
+      </nav>
+
+      <div class="product">
+        <div class="media"><Gallery lang={lang} model={model} /></div>
+        <div class="info" data-sticky-info>
+          <p class="text-overline">{t(`models.${slug}.moment`)}</p>
+          <h1 class="text-h1" lang="en">{name}</h1>
+          <p class="text-caption">{t('common.series')}</p>
+          <p class="text-body-lg muted">{t(`models.${slug}.description`)}</p>
+          <h2 class="text-h4">{t('model.keyTitle')}</h2>
+          <dl class="rows">
+            {keySpecs.map(([label, value]) => (
+              <div><dt class="text-caption">{label}</dt><dd class="text-body-sm">{value}</dd></div>
+            ))}
+          </dl>
+          <div class="cta"><Button data-consult data-model={slug} aria-haspopup="dialog">{t('model.cta')}</Button></div>
+          <p class="text-caption">{t('model.priceNote')}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="duo">
+      <section class="block" aria-labelledby="story-title" data-reveal>
+        <h2 class="text-h2" id="story-title">{t('model.storyTitle')}</h2>
+        <p class="text-body-lg muted">{t(`models.${slug}.story`)}</p>
+      </section>
+
+      <section class="block" aria-labelledby="specs-title" data-reveal>
+        <h2 class="text-h2" id="specs-title">{t('model.specsTitle')}</h2>
+        <dl class="rows">
+          {fullSpecs.map(([label, value]) => (
+            <div><dt class="text-caption">{label}</dt><dd class="text-body">{value}</dd></div>
+          ))}
+        </dl>
+      </section>
+    </div>
+
+    <section class="block" aria-labelledby="trust-title" data-reveal>
+      <h2 class="text-h2" id="trust-title">{t('model.trustTitle')}</h2>
+      <ul class="trust">
+        {trust.map((key) => (
+          <li>
+            <h3 class="text-h4">{t(`home.trust.${key}.title`)}</h3>
+            <p class="text-body-sm muted"><Brands lang={lang} text={t(`home.trust.${key}.text`)} /></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="related-title" data-reveal>
+      <h2 class="text-h2" id="related-title">{t('model.relatedTitle')}</h2>
+      <ul class="related">
+        {related.map((item) => <li><ModelCard lang={lang} model={item} idPrefix="related" /></li>)}
+      </ul>
+      <div class="center"><Button variant="secondary" href={path(lang, '/collection')}>{t('model.allModels')}</Button></div>
+    </section>
+  </div>
+
+  <Fragment slot="after">
+    <Footer lang={lang} route={route} />
+    <ConsultModal lang={lang} />
+  </Fragment>
+</BaseLayout>
+
+<script>
+  import '../scripts/sticky-info.js';
+</script>
+
+<style>
+  .page { display: flex; flex-direction: column; gap: var(--section-gap); padding-bottom: var(--section-gap); }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  ol, ul { margin: 0; padding: 0; list-style: none; }
+  .muted { max-width: var(--measure); color: var(--ink-muted); }
+  .top { display: flex; flex-direction: column; gap: var(--stack-gap); }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .crumbs li { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); }
+  .crumbs li + li::before { content: "›"; content: "›" / ""; }
+  .crumbs a { display: inline-flex; align-items: center; min-width: var(--tap-target); min-height: var(--tap-target); }
+  .product { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-inner-gap) var(--grid-gap); align-items: start; }
+  .media { min-width: 0; }
+  .info { display: flex; flex-direction: column; gap: var(--stack-gap); min-width: 0; }
+  .block { display: flex; flex-direction: column; gap: var(--section-inner-gap); min-width: 0; }
+  .duo { display: flex; flex-direction: column; gap: var(--section-gap); }
+  /* Телефон: мітка над значенням; від планшета — поруч. */
+  .rows > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding-block: var(--space-3); border-bottom: var(--border-hairline); }
+  .rows dd { overflow-wrap: anywhere; }
+  .cta { display: flex; flex-direction: column; }
+  .trust, .related { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+  .trust li { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .related { grid-auto-rows: 1fr; }
+  .related li { min-width: 0; isolation: isolate; }
+  .center { display: flex; justify-content: center; }
+
+  @media (min-width: 640px) {
+    /* Фото по центру, 6 з 8 колонок (Р-6). */
+    .media { width: 75%; margin-inline: auto; }
+    .rows > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--grid-gap); align-items: baseline; }
+    .cta { flex-direction: row; }
+    .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    /* Десктоп (2026-11-26): увесь вміст вужчий і по центру, як на колекції. */
+    .page > :global(*) { width: min(100%, max(var(--catalog-min), var(--catalog-width))); margin-inline: auto; }
+    /* Висота фото за висотою вікна, щоб мініатюри, опис і кнопка вміщалися на екрані. */
+    .product {
+      --photo-height: clamp(var(--model-photo-min), calc(100svh - var(--header-height) - var(--model-photo-offset)), var(--model-photo-max));
+      grid-template-columns: calc(var(--photo-height) * .8) minmax(0, 1fr);
+      column-gap: var(--section-inner-gap);
+    }
+    .media { width: auto; margin: 0; }
+    .duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--section-inner-gap); align-items: start; }
+    /* Липкий лише коли блок уміщується у вікно (sticky-info.js). */
+    .info:global(.is-sticky) { position: sticky; top: calc(var(--header-height) + var(--stack-gap)); }
+    .related { grid-template-columns: repeat(3, minmax(0, 1fr)); }  }
+</style>

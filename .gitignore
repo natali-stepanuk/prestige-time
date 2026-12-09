@@ -1,0 +1,17 @@
+# Залежності та результат збирання
+node_modules/
+dist/
+dist-test/
+.astro/
+*.log
+
+# Секрети та локальні налаштування
+.env
+.env.*
+.claude/settings.local.json
+
+# Оригінали й робочі фотографії (зокрема тимчасові assets/_*):
+# лише локально. У репозиторій потрапляють тільки вебверсії з public/images/.
+creativity/
+assets/
+references/

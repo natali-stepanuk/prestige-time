@@ -1,0 +1,43 @@
+---
+// Збільшення (04-tokens.md, 9.7; 07-motion.md, 5.2).
+import IconButton from './IconButton.astro';
+import { useTranslations } from '../i18n/index.js';
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+---
+<dialog class="zoom" id={id} aria-label={t('model.zoom.open')} data-zoom-dialog>
+  <div class="zoom-bar">
+    <IconButton icon="minus" label={t('model.zoom.out')} data-zoom-out />
+    <IconButton icon="plus" label={t('model.zoom.in')} data-zoom-in />
+    <IconButton icon="close" label={t('model.zoom.close')} data-zoom-close />
+  </div>
+  <div class="stage" tabindex="0" data-stage>
+    <img alt="" draggable="false" data-zoom-image />
+  </div>
+  <div class="zoom-text text-caption">
+    <p role="status" data-zoom-status data-loading={t('model.zoom.loading')} data-error={t('model.zoom.error')} data-unavailable={t('model.zoom.unavailable')}></p>
+    <p class="hint-mouse">{t('model.zoom.hintMouse')}</p>
+    <p class="hint-touch">{t('model.zoom.hintTouch')}</p>
+    <p class="hint-keys">{t('model.zoom.hintKeyboard')}</p>
+  </div>
+</dialog>
+<script>
+  import '../scripts/zoom.js';
+</script>
+<style>
+  .zoom { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--overlay); color: var(--ink); }
+  .zoom[open] { display: flex; flex-direction: column; }
+  .zoom::backdrop { background: var(--overlay); }
+  .zoom-bar { display: flex; flex: none; justify-content: flex-end; gap: var(--control-gap); padding: var(--space-3) var(--page-margin); }
+  .stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: zoom-in; }
+  .stage:focus-visible { outline-offset: -4px; }
+  .stage.is-zoomed { cursor: zoom-out; }
+  .stage img { position: absolute; top: 50%; left: 50%; max-width: none; user-select: none; }
+  .zoom-text { flex: none; padding: var(--space-3) var(--page-margin) var(--space-4); text-align: center; }
+  .zoom-text p { margin: 0; }
+  .hint-touch { display: none; }
+  @media (pointer: coarse) {
+    .hint-mouse, .hint-keys { display: none; }
+    .hint-touch { display: block; }
+  }
+</style>

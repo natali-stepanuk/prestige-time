@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-test/
+.astro/
+.env
+.env.*
+.claude/
+
+# Оригінали й робочі фотографії (зокрема тимчасові assets/_*)
+creativity/
+assets/
+references/

@@ -1,0 +1,144 @@
+/* Джерело: docs/04-tokens.md. Імена збігаються з документом.
+   Спершу зміна в документі, потім тут. Перевірка: npm run check */
+
+:root {
+  color-scheme: dark;
+
+  /* 2.1. Базові кольори (у компонентах напряму не використовуються) */
+  --color-ink-950: #0B0A09;
+  --color-ink-900: #151210;
+  --color-ink-850: #1C1815;
+  --color-ink-700: #2A2520;
+  --color-ink-500: #4A4238;
+  --color-bronze-500: #6B5A3A;
+  --color-bronze-400: #8C7A55;
+  --color-gold-600: #B39657;
+  --color-gold-500: #C9AA6C;
+  --color-gold-400: #D8BC80;
+  --color-gold-200: #E8D3A0;
+  --color-silver-500: #C9C2B6;
+  --color-silver-600: #9A9387;
+  --color-ivory-100: #EFE9DF;
+  --color-error-400: #E0836F;
+  --color-success-400: #8FB58A;
+
+  /* 2.2. Семантичні кольори */
+  --canvas: var(--color-ink-950);
+  --surface: var(--color-ink-900);
+  --surface-raised: var(--color-ink-850);
+  --ink: var(--color-ivory-100);
+  --ink-muted: var(--color-silver-500);
+  --ink-subtle: var(--color-silver-600);
+  --ink-inverse: var(--color-ink-950);
+  --ink-disabled: var(--color-bronze-500);
+  --accent: var(--color-gold-500);
+  --accent-hover: var(--color-gold-400);
+  --accent-pressed: var(--color-gold-600);
+  --line: var(--color-ink-700);
+  --line-strong: var(--color-ink-500);
+  --line-control: var(--color-bronze-400);
+  --line-control-hover: var(--color-gold-500);
+  --focus-ring: var(--color-gold-200);
+  --danger: var(--color-error-400);
+  --positive: var(--color-success-400);
+
+  /* 5.1. Типографіка */
+  --font-serif: "Noto Serif Display", Georgia, serif;
+  --font-sans: "Onest", system-ui, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-caps: 0.14em;
+  --tracking-overline: 0.18em;
+
+  /* 6.1. Шкала відступів */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  /* 6.2. Семантичні відступи: спершу мобільні */
+  --section-gap: var(--space-8);
+  --section-inner-gap: var(--space-6);
+  --stack-gap: var(--space-4);
+  --card-padding: var(--space-4);
+  --grid-gap: var(--space-4);
+  --page-margin: 20px;
+  --control-gap: var(--space-2);
+
+  /* 6.4. Ширина контенту й довжина рядка */
+  --content-max: 1280px;
+  --measure: 65ch;
+  --catalog-width: 82%;
+  --catalog-min: 56rem;
+  --model-photo-min: 24rem;
+  --model-photo-max: 38rem;
+  --model-photo-offset: 172px;
+
+  /* 6.6. Висоти й зони дотику */
+  --header-height: 64px;
+  --tap-target: 44px;
+  --control-height: 48px;
+  --control-height-sm: 40px;
+
+  /* 7.1. Радіуси */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* 7.2. Межі */
+  --border-hairline: 1px solid var(--line);
+  --border-control: 1px solid var(--line-control);
+  --border-control-active: 2px solid var(--accent);
+  --border-focus: 2px solid var(--focus-ring);
+
+  /* 7.3. Тіні й затемнення */
+  --shadow-none: none;
+  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --overlay: rgba(11, 10, 9, 0.8);
+  --scrim-image: linear-gradient(to top, rgba(11, 10, 9, 0.8), rgba(11, 10, 9, 0));
+  --curtain-image: linear-gradient(to right, rgba(11, 10, 9, 0), rgba(11, 10, 9, 0.8) 50%);
+
+  /* 7.4–7.5. Рух */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --duration-reveal: 800ms;
+  --duration-shimmer: 1400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (hover: none) {
+  :root { --duration-shimmer: 2400ms; }
+}
+
+/* Точки зламу 640 / 1024 пишуться числами: CSS-змінні в @media не працюють. */
+@media (min-width: 640px) {
+  :root {
+    --section-gap: var(--space-9);
+    --card-padding: var(--space-5);
+    --grid-gap: var(--space-5);
+    --page-margin: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-gap: var(--space-10);
+    --section-inner-gap: var(--space-7);
+    --page-margin: var(--space-8);
+    --header-height: 72px;
+  }
+}

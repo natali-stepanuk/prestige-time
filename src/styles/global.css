@@ -1,0 +1,56 @@
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./typography.css";
+@import "./motion.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Якорі та фокус не ховаються під липкою шапкою (07-responsive.md, 7.3). */
+html { scroll-padding-top: var(--header-height); }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img, picture, svg { display: block; max-width: 100%; }
+
+/* break-word діє лише коли слово не вміщується (збільшені інтервали тексту, WCAG 1.4.12). */
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; }
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+:focus-visible {
+  outline: var(--border-focus);
+  outline-offset: 2px;
+  /* Щоб після Shift+Tab контур не заходив під липку шапку. */
+  scroll-margin-top: var(--space-2);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.skip-link {
+  position: absolute;
+  /* Вище за липку шапку (z-index: 10), інакше фокус на посиланні не видно. */
+  z-index: 20;
+  top: var(--space-2);
+  left: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-4);
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }

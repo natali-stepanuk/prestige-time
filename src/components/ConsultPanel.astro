@@ -1,0 +1,132 @@
+---
+// Вміст вікна консультації з усіма станами (02-states.md, 1; 04-tokens.md, 9.6).
+// Демо: форма нічого не надсилає й не зберігає.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import IconButton from './IconButton.astro';
+import Select from './Select.astro';
+import TextField from './TextField.astro';
+import { useTranslations } from '../i18n/index.js';
+import { splitNames } from '../lib/names.js';
+import { fill, models, path } from '../lib/site.js';
+const { lang, idPrefix = 'consult', view = 'form', sending = false, invalid = false, expanded = false } = Astro.props;
+const t = useTranslations(lang);
+const id = (name) => `${idPrefix}-${name}`;
+const methods = ['phone', 'telegram', 'whatsapp', 'viber', 'email'].map((value) => ({ value, label: t(`form.method.${value}`) }));
+const modelOptions = [{ value: 'undecided', label: t('form.model.undecided') }, ...models.map(({ slug }) => ({ value: slug, label: t(`models.${slug}.name`), lang: 'en' }))];
+const times = ['any', 'morning', 'day', 'evening'].map((value) => ({ value, label: t(`form.time.${value}`) }));
+const counter = t('form.comment.counter');
+const demoSummary = fill(t(`form.errors.summary.${new Intl.PluralRules(lang).select(2)}`), { n: 2 });
+---
+<div class="consult" data-consult-panel>
+  <div class="consult-head">
+    <h2 class="text-h3" id={id('title')} tabindex="-1" data-title="form" hidden={view !== 'form'}>{t('form.title')}</h2>
+    <IconButton class="consult-close" icon="close" label={t('form.close')} data-close disabled={sending} />
+  </div>
+
+  <form method="dialog" novalidate data-view="form" hidden={view !== 'form'}>
+    <div class="consult-body">
+      <p class="muted text-body-sm">{t('form.intro')}</p>
+      <p class="text-caption">{t('form.required')}</p>
+      <p class="summary text-body-sm" role="alert" data-summary>{invalid && <><Icon name="alert" /> <span>{demoSummary}</span></>}</p>
+
+      <fieldset class="fields" disabled={sending}>
+        <TextField id={id('name')} name="name" label={t('form.name.label')} placeholder={t('form.name.placeholder')} required autocomplete="name" error={invalid ? t('form.errors.name') : undefined} />
+        <Select id={id('method')} name="method" label={t('form.method.label')} options={methods} required />
+        <TextField id={id('contact')} name="contact" label={t('form.contact.phone.label')} placeholder={t('form.contact.phone.placeholder')} required type="tel" autocomplete="tel" error={invalid ? t('form.errors.contactEmpty') : undefined} />
+        <Select id={id('model')} name="model" label={t('form.model.label')} options={modelOptions} required />
+
+        <div>
+          <button type="button" class="more-toggle text-label" aria-expanded={String(expanded)} aria-controls={id('more')} data-more-toggle>
+            <Icon class="chevron" name="chevron" /> <span>{t('form.more')}</span>
+          </button>
+          <div class="more" id={id('more')} data-more hidden={!expanded}>
+            <Select id={id('time')} name="time" label={t('form.time.label')} options={times} />
+            <div>
+              <TextField id={id('comment')} name="comment" textarea label={t('form.comment.label')} />
+              <p class="counter text-caption" data-counter>{fill(counter, { n: 0 })}</p>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="consult-foot">
+      <Button type="submit" block loading={sending} loadingLabel={t('form.sending')} data-submit>{t('form.submit')}</Button>
+      <p class="text-caption">{t('form.demoNote')}</p>
+    </div>
+  </form>
+
+  <div class="result" data-view="success" hidden={view !== 'success'}>
+    <span class="result-icon is-positive"><Icon name="check" size={48} /></span>
+    <h2 class="text-h3" id={id('success-title')} tabindex="-1" data-title="success">{t('form.success.title')}</h2>
+    <p class="text-body">{t('form.success.text')}</p>
+    <p class="muted text-body-sm" data-choice>{splitNames(fill(t('form.success.choice'), { model: modelOptions[3].label, method: methods[0].label })).map((part) => (part.en ? <span lang="en">{part.text}</span> : part.text))}</p>
+    <div class="result-actions">
+      <Button data-close>{t('form.success.close')}</Button>
+      <Button variant="secondary" href={path(lang, '/collection')}>{t('form.success.collection')}</Button>
+    </div>
+  </div>
+
+  <div class="result" data-view="failure" hidden={view !== 'failure'}>
+    <span class="result-icon is-danger"><Icon name="alert" size={48} /></span>
+    <h2 class="text-h3" id={id('failure-title')} tabindex="-1" data-title="failure">{t('form.failure.title')}</h2>
+    <p class="text-body">{t('form.failure.text')}</p>
+    <div class="result-actions">
+      <Button data-retry>{t('form.failure.retry')}</Button>
+      <Button variant="secondary" data-close>{t('form.failure.close')}</Button>
+    </div>
+  </div>
+
+  <p class="visually-hidden" role="status" data-status></p>
+  <script
+    type="application/json"
+    data-strings
+    set:html={JSON.stringify({
+      lang,
+      counter,
+      choice: t('form.success.choice'),
+      sending: t('form.sending'),
+      submit: t('form.submit'),
+      announce: t('form.success.announce'),
+      failure: t('form.failure.title'),
+      errors: {
+        name: t('form.errors.name'),
+        contactEmpty: t('form.errors.contactEmpty'),
+        model: t('form.errors.model'),
+        comment: t('form.errors.comment'),
+        summary: Object.fromEntries((lang === 'uk' ? ['one', 'few', 'many', 'other'] : ['one', 'other']).map((form) => [form, t(`form.errors.summary.${form}`)])),
+      },
+      contact: Object.fromEntries(methods.map(({ value }) => [value, {
+        label: t(`form.contact.${value}.label`),
+        placeholder: t(`form.contact.${value}.placeholder`),
+        error: t(`form.contact.${value}.error`),
+      }])),
+    })}
+  />
+</div>
+<style is:global>
+  .consult { display: flex; flex-direction: column; min-height: 0; }
+  .consult-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-5) var(--space-4); }
+  .consult-head h2 { margin: 0; min-width: 0; }
+  .consult-close { margin-left: auto; background: var(--surface); }
+  .consult form[data-view="form"] { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .consult-body { display: flex; flex-direction: column; gap: var(--stack-gap); padding: 0 var(--space-5) var(--space-5); }
+  .consult-body > p, .consult-foot p, .result p, .result h2 { margin: 0; }
+  .consult .muted { color: var(--ink-muted); }
+  .consult .summary { display: flex; align-items: center; gap: var(--space-2); color: var(--danger); }
+  .consult .summary:empty { display: block; margin-top: calc(-1 * var(--stack-gap)); }
+  .consult .fields { display: flex; flex-direction: column; gap: var(--stack-gap); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .more-toggle { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+  .more-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  .more { display: flex; flex-direction: column; gap: var(--stack-gap); padding-top: var(--space-3); }
+  .counter { margin: 0; text-align: right; }
+  .consult-foot { display: flex; flex: none; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); border-top: var(--border-hairline); background: var(--surface); text-align: center; }
+  .result { display: flex; flex-direction: column; align-items: center; gap: var(--stack-gap); padding: 0 var(--space-5) var(--space-6); text-align: center; }
+  .result-icon.is-positive { color: var(--positive); }
+  .result-icon.is-danger { color: var(--danger); }
+  .result-actions { display: flex; flex-direction: column; gap: var(--control-gap); width: 100%; }
+  @media (min-width: 640px) {
+    .consult-head, .consult-body, .consult-foot, .result { padding-inline: var(--space-6); }
+    .result-actions { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  }
+</style>

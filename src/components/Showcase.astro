@@ -1,0 +1,171 @@
+---
+// Вітрина (04-tokens.md, 9.2). Перехід між моделями — M4 (07-motion.md, 4).
+import Filter from './Filter.astro';
+import Button from './Button.astro';
+import IconButton from './IconButton.astro';
+import Picture from './Picture.astro';
+import { useTranslations } from '../i18n/index.js';
+import { models, path, picture, plural } from '../lib/site.js';
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = models.map((model) => {
+  const { slug } = model;
+  const main = picture(`${slug}-main`);
+  return {
+    slug,
+    for: model.for,
+    name: t(`models.${slug}.name`),
+    moment: t(`models.${slug}.moment`),
+    card: t(`models.${slug}.card`),
+    size: t(`models.${slug}.size`),
+    power: t(`models.${slug}.power`),
+    water: t(`models.${slug}.water`),
+    alt: t(`alt.${slug}-main`),
+    href: path(lang, `/collection/${slug}`),
+    avif: main.avif,
+    webp: main.webp,
+    src: main.src,
+  };
+});
+const first = items[0];
+const facts = [['size', 'caseLabel'], ['power', 'powerLabel'], ['water', 'waterLabel']];
+const number = (n) => String(n).padStart(2, '0');
+const sizes = '(min-width: 1024px) 450px, (min-width: 640px) 37vw, 70vw';
+const count = JSON.stringify(plural(t, lang, 'filter.count'));
+---
+<div class="showcase" data-showcase data-lang={lang} data-announce={t('home.showcase.announce')} data-count={count}>
+  <div class="s-filter"><Filter lang={lang} /></div>
+  <div class="s-photo" data-photo><Picture id={`${first.slug}-main`} alt={first.alt} sizes={sizes} /></div>
+  <div class="s-controls">
+    <IconButton icon="prev" label={t('home.showcase.prev')} data-prev aria-disabled="true" />
+    <p class="s-counter text-number"><span data-index>{number(1)}</span> / <span data-total>{number(items.length)}</span></p>
+    <IconButton icon="next" label={t('home.showcase.next')} data-next />
+  </div>
+  <div class="s-info">
+    <p class="text-overline" data-moment>{first.moment}</p>
+    <h3 class="text-h3 compact-title" data-name lang="en">{first.name}</h3>
+    <dl class="s-facts">
+      {facts.map(([key, label]) => (
+        <div>
+          <dt class="text-caption compact-caption">{t(`model.${label}`)}</dt>
+          <dd class="text-number compact-number" data-fact={key}>{first[key]}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="text-caption">{t('common.series')}</p>
+    <div class="s-actions">
+      <Button data-consult data-model={first.slug} aria-haspopup="dialog">{t('common.consultation')}</Button>
+      <Button variant="ghost" href={first.href} data-details>{t('common.discover')}</Button>
+    </div>
+  </div>
+  <ul class="s-thumbs">
+    {items.map((item, i) => (
+      <li data-slug={item.slug}>
+        <button type="button" class="thumb" aria-label={t('home.showcase.thumb').replace('{name}', item.name)} aria-current={i === 0 ? 'true' : undefined}>
+          <Picture id={`${item.slug}-main`} kind="-thumb" alt="" ratio="1 / 1" sizes="96px" />
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+  <script type="application/json" data-items set:html={JSON.stringify(items)}></script>
+</div>
+<script>
+  import '../scripts/showcase.js';
+</script>
+<style>
+  .showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack-gap); }
+  .s-photo { position: relative; }
+  .s-photo :global(.picture) { border-radius: var(--radius-lg); }
+  .s-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-5); }
+  .s-counter { margin: 0; color: var(--ink-subtle); }
+  .s-info { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .s-info > * { margin: 0; }
+  .s-facts { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .s-facts div { display: flex; flex-direction: column-reverse; }
+  .s-facts dd { margin: 0; white-space: nowrap; }
+  .s-actions { display: flex; flex-direction: column; gap: var(--control-gap); }
+  .s-thumbs {
+    display: flex;
+    gap: var(--control-gap);
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    list-style: none;
+    scroll-padding: var(--space-1);
+  }
+  .s-thumbs li { flex: 1 0 var(--tap-target); max-width: var(--space-9); }
+  .thumb {
+    display: block;
+    width: 100%;
+    min-height: var(--tap-target);
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: none;
+    cursor: pointer;
+  }
+  .thumb[aria-current="true"] { border-color: var(--accent); }
+  .thumb :global(.picture) { border-radius: calc(var(--radius-md) - 2px); }
+
+  /* Годинник на 30 % менший (2026-11-28): телефон 70 % ширини, планшет 36,4 %. */
+  @media (max-width: 639.98px) {
+    .s-photo { width: 70%; margin-inline: auto; }
+    /* Три характеристики в одному ряду; колонки за шириною тексту, числа вирівняні згори. */
+    .s-facts { flex-wrap: nowrap; }
+    .s-facts div { justify-content: flex-end; }
+  }
+  /* До 360 px: якщо слова не вміщуються (збільшені інтервали тексту), характеристика переходить
+     на наступний рядок, а не виходить за край (WCAG 1.4.12). */
+  @media (max-width: 359.98px) {
+    .s-facts { flex-wrap: wrap; }
+    .s-facts div { flex: 1 1 5rem; min-width: min-content; }
+  }
+  /* Компактний інформаційний блок (2026-11-28). */
+  @media (max-width: 1023.98px) {
+    .s-info { gap: var(--space-2); }
+    .s-facts { column-gap: var(--space-3); row-gap: var(--space-2); }
+  }
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .s-facts { column-gap: var(--space-4); }
+  }
+  /* Лише англійська версія (2026-11-28): довші підписи. */
+  @media (max-width: 359.98px) {
+    :global(html:lang(en)) .s-facts { column-gap: var(--space-2); }
+  }
+  @media (min-width: 1024px) and (max-width: 1199.98px) {
+    :global(html:lang(en)) .s-facts { flex-wrap: nowrap; column-gap: var(--space-4); }
+    :global(html:lang(en)) .s-facts div { justify-content: flex-end; }
+  }
+  @media (min-width: 640px) {
+    .s-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  }
+  /* Планшет: фільтр, керування й опис по центру. */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .s-filter { justify-self: center; }
+    .s-photo { width: 36.4%; margin-inline: auto; }
+    .s-info { align-items: center; text-align: center; }
+    .s-facts, .s-actions { justify-content: center; }
+    .s-thumbs { justify-content: safe center; }
+    .s-thumbs li { flex: 0 1 var(--space-8); }
+  }
+  /* Десктоп (2026-11-26): фото ліворуч; стрілки, опис і мініатюри праворуч, єдиною
+     композицією по центру. Фото не вище 560 px і вміщується у вікно разом із фільтром. */
+  @media (min-width: 1024px) {
+    .showcase {
+      --photo-height: clamp(25rem, calc(100svh - var(--header-height) - 92px), 35rem);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto auto auto 1fr;
+      column-gap: var(--grid-gap);
+    }
+    .s-filter { grid-column: 1 / -1; justify-self: center; min-width: 28rem; }
+    .s-filter :global(.filter) { display: flex; justify-content: center; }
+    .s-photo { grid-column: 1 / 7; grid-row: 2 / -1; justify-self: end; width: min(100%, calc(var(--photo-height) * .8)); margin: 0; }
+    .s-controls { grid-column: 7 / -1; grid-row: 3; justify-content: flex-start; padding-left: var(--space-5); }
+    .s-info { grid-column: 7 / -1; grid-row: 4; padding-left: var(--space-5); }
+    .s-thumbs { grid-column: 7 / -1; grid-row: 5; margin-top: var(--space-4); padding-left: var(--space-5); }
+    .s-thumbs li { flex: 0 1 var(--space-8); }
+  }
+</style>

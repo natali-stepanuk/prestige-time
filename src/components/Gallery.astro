@@ -1,0 +1,101 @@
+---
+// Галерея з хотспотами (04-tokens.md, 9.7). Збільшення: Zoom.astro.
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+import Zoom from './Zoom.astro';
+import { useTranslations } from '../i18n/index.js';
+import { picture, zoomSources } from '../lib/site.js';
+const { lang, model, idPrefix = 'gallery' } = Astro.props;
+const t = useTranslations(lang);
+const { slug, bracelet, hotspots } = model;
+const name = t(`models.${slug}.name`);
+const strapKey = bracelet ? 'bracelet' : 'strap';
+const frames = ['main', 'hand', 'd1', 'd2', 'd3'].map((kind) => {
+  const id = `${slug}-${kind}`;
+  const view = kind === 'd3' && bracelet ? 'bracelet' : kind;
+  return {
+    id,
+    kind,
+    alt: t(`alt.${id}`),
+    label: t('model.thumb').replace('{name}', name).replace('{view}', t(`model.views.${view}`)),
+    zoom: { ...zoomSources(id), low: picture(id).webp.split(', ').at(-1).split(' ')[0], alt: t(`alt.${id}`) },
+  };
+});
+const parts = [['crystal', 'crystal'], ['crown', 'crown'], ['strap', strapKey]];
+const zoomId = `${idPrefix}-zoom`;
+// Meridian у кадрі менший за сусідів: головне фото збільшено на 15 %, як у картці (2026-11-26).
+const enlarged = slug === 'meridian';
+const sizes = '(min-width: 1024px) 490px, (min-width: 640px) 75vw, 100vw';
+const mainSizes = enlarged ? '(min-width: 1024px) 564px, (min-width: 640px) 87vw, 115vw' : sizes;
+// Точки задано у відсотках фото; для збільшеного кадру перераховуємо від тієї ж точки 50 % 45 %.
+const place = ([x, y]) => (enlarged ? [50 + (x - 50) * 1.15, 45 + (y - 45) * 1.15].map((v) => Math.round(v * 100) / 100) : [x, y]);
+const spots = Object.fromEntries(parts.map(([key]) => [key, place(hotspots[key])]));
+---
+<div class="gallery" data-gallery data-enlarged={enlarged ? 'true' : undefined}>
+  <div class="viewport" data-viewport>
+    {frames.map((frame, i) => (
+      <div class="slide" data-slide inert={i !== 0}>
+        <button type="button" class="open" data-zoom-open={zoomId} data-zoom={JSON.stringify(frame.zoom)}>
+          <Picture id={frame.id} alt={frame.alt} sizes={frame.kind === 'main' ? mainSizes : sizes} eager={i === 0} fit={frame.kind.startsWith('d') ? 'contain' : 'cover'} />
+          <span class="visually-hidden">{t('model.zoom.open')}</span>
+          <span class="open-mark"><Icon name="plus" /></span>
+        </button>
+        {frame.kind === 'main' && parts.map(([key, label]) => (
+          <span class:list={['hotspot', spots[key][0] > 55 && 'to-left']} style={`left: ${spots[key][0]}%; top: ${spots[key][1]}%`}>
+            <button type="button" aria-label={t(`model.hotspots.${label}`)} aria-expanded="false" data-hotspot><span class="dot"></span></button>
+            <span class="tip text-caption" aria-hidden="true">{t(`model.hotspots.${label}`)}</span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+  <ul class="thumbs">
+    {frames.map((frame, i) => (
+      <li>
+        <button type="button" class="thumb" aria-label={frame.label} aria-current={i === 0 ? 'true' : undefined} data-thumb={i}>
+          <Picture id={frame.id} kind="-thumb" alt="" ratio="1 / 1" sizes="96px" />
+        </button>
+      </li>
+    ))}
+  </ul>
+  <ul class="details text-body-sm">
+    {parts.map(([key, label]) => (
+      <li><strong>{t(`model.detailNames.${label}`)}</strong> — {t(`models.${slug}.${key}`)}</li>
+    ))}
+  </ul>
+  <Zoom lang={lang} id={zoomId} />
+</div>
+<script>
+  import '../scripts/gallery.js';
+</script>
+<style>
+  .gallery { display: flex; flex-direction: column; gap: var(--stack-gap); min-width: 0; }
+  /* gap: без нього край сусіднього кадру просвічує тонкою лінією на дробових ширинах. */
+  .viewport { display: flex; gap: var(--space-3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); background: var(--canvas); }
+  .slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); cursor: zoom-in; }
+  /* Контур фокуса всередині, щоб рамка з обрізанням його не ховала. */
+  .open:focus-visible { outline-offset: -4px; }
+  .open :global(.picture) { border-radius: var(--radius-lg); background: var(--canvas); }
+  .open-mark { position: absolute; right: var(--space-3); bottom: var(--space-3); display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target); border: var(--border-control); border-radius: var(--radius-full); background: var(--canvas); }
+  .gallery[data-enlarged] .slide:first-child :global(img) { transform: scale(1.15); transform-origin: 50% 45%; }
+  .hotspot { position: absolute; transform: translate(-50%, -50%); }
+  .hotspot button { display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target); padding: 0; border: 0; border-radius: var(--radius-full); background: none; cursor: pointer; }
+  /* Темна підкладка під контуром фокуса: на світлому фото його інакше не видно. */
+  .hotspot button:focus-visible { box-shadow: 0 0 0 var(--space-2) var(--canvas); }
+  .dot { width: 24px; height: 24px; border: 2px solid var(--canvas); border-radius: var(--radius-full); background: var(--accent); }
+  .tip { position: absolute; top: 50%; left: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow-modal); white-space: nowrap; transform: translateY(-50%); opacity: 0; pointer-events: none; }
+  .tip.text-caption { color: var(--ink); }
+  .to-left .tip { right: 100%; left: auto; }
+  .hotspot button:focus-visible + .tip, .hotspot button[aria-expanded="true"] + .tip, .hotspot button[data-state~="hover"] + .tip { opacity: 1; }
+  @media (hover: hover) { .hotspot button:hover + .tip { opacity: 1; } }
+  .hotspot button.is-dismissed + .tip { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) { .tip { transition: opacity var(--duration-fast) var(--ease-standard); } }
+  .thumbs { display: flex; gap: var(--control-gap); margin: 0; padding: var(--space-1); list-style: none; }
+  .thumbs li { flex: 1 1 var(--tap-target); max-width: var(--space-9); min-width: var(--tap-target); }
+  .thumb { display: block; width: 100%; padding: 0; border: 2px solid transparent; border-radius: var(--radius-md); background: none; cursor: pointer; }
+  .thumb[aria-current="true"] { border-color: var(--accent); }
+  .thumb :global(.picture) { border-radius: calc(var(--radius-md) - 2px); }
+  .details { display: flex; flex-direction: column; gap: var(--space-2); max-width: var(--measure); margin: 0; padding: 0; color: var(--ink-muted); list-style: none; }
+  .details strong { color: var(--ink); font-weight: var(--weight-medium); }
+</style>
