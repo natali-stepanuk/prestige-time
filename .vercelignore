@@ -10,3 +10,6 @@ dist-test/
 creativity/
 assets/
 references/
+
+# Етап 9: матеріали кейсу не потрапляють на хостинг
+case/

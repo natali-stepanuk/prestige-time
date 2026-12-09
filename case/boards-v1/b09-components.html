@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="../../src/styles/typography.css"><link rel="stylesheet" href="../../src/styles/components.css"><style>
+body{height:1500px;background:var(--canvas)}
+h2{position:absolute;left:114px;top:140px;width:760px;font-size:96px}
+.lead{position:absolute;left:114px;top:420px;width:560px;font-size:21px}
+.grid{position:absolute;left:114px;top:640px;width:1000px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px 30px;align-items:end}
+.grid .k{grid-column:1/-1;margin-top:20px}
+.stg{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-subtle);margin-bottom:12px;display:block}
+.card-shot{position:absolute;left:1210px;top:110px;width:640px;height:1230px;border-radius:18px;overflow:hidden;box-shadow:0 50px 110px rgba(0,0,0,.6);background:url(../assets/crops/d-coll-grid.jpg) -150px -45px/auto 1530px no-repeat}
+.fld{width:100%}
+.btn{pointer-events:none}
+.foot{position:absolute;left:114px;top:1320px;width:1000px;border-top:1px solid var(--line-strong);padding-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.foot b{font-family:var(--font-serif);font-weight:400;font-size:30px;display:block;margin-bottom:6px}
+.foot p{font-size:17px;line-height:1.5;color:var(--ink-muted)}
+</style></head><body>
+<span class="pg">09 / 18</span><span class="k abs" style="left:114px;top:100px">Components</span>
+<h2 class="h2">Small parts,<br><em>every state.</em></h2>
+<p class="lead abs" style="color:var(--ink-muted);line-height:1.6">Buttons, fields, filter and status badge are built once and documented with hover, focus, active, disabled and error states. The samples here render from the site's own stylesheet.</p>
+<div class="card-shot"></div>
+<div class="grid">
+<span class="k">Buttons</span>
+<div><span class="stg">Primary</span><button class="btn btn-primary text-label">Consultation</button></div>
+<div><span class="stg">Hover</span><button class="btn btn-primary text-label" data-state="hover">Consultation</button></div>
+<div><span class="stg">Active</span><button class="btn btn-primary text-label" data-state="active">Consultation</button></div>
+<div><span class="stg">Secondary</span><button class="btn btn-secondary text-label">Explore</button></div>
+<div><span class="stg">Hover</span><button class="btn btn-secondary text-label" data-state="hover">Explore</button></div>
+<div><span class="stg">Ghost</span><button class="btn btn-ghost text-label">Discover</button></div>
+<span class="k">Filter and badge</span>
+<div style="grid-column:1/3"><span class="stg">Segmented filter</span><div class="segmented"><button class="segment text-label" aria-pressed="true"><span class="tick">✓</span> All</button><button class="segment text-label" aria-pressed="false">For him</button><button class="segment text-label" aria-pressed="false">For her</button></div></div>
+<div><span class="stg">Badge</span><span class="badge text-overline" style="color:var(--accent)">Limited</span></div>
+<span class="k">Form fields</span>
+<div class="field"><span class="stg">Default</span><label class="field-label text-caption">Name</label><input class="control" value="Olena"></div>
+<div class="field"><span class="stg">Focus</span><label class="field-label text-caption">Name</label><input class="control" value="Olena" data-state="focus"></div>
+<div class="field"><span class="stg">Error</span><label class="field-label text-caption">Contact</label><input class="control" aria-invalid="true" value="+380"><p class="field-error text-caption">Enter the full number</p></div>
+</div>
+<div class="foot"><div><b>≥ 44 px</b><p>Touch targets on every control.</p></div><div><b>2 px focus ring</b><p>Visible on every interactive element.</p></div><div><b>Labels always shown</b><p>Errors linked to fields, never colour alone.</p></div></div>
+</body></html>

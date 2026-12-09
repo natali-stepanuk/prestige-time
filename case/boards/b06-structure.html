@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{height:1400px}
+h2{position:absolute;left:114px;top:140px;width:900px;font-size:96px}
+.lead{position:absolute;left:114px;top:420px;width:620px}
+.map{position:absolute;left:114px;top:640px;width:1700px;height:420px}
+.nd{position:absolute;border:1px solid var(--line-control);border-radius:14px;padding:18px 22px;background:var(--surface);font-size:18px;color:var(--ink)}
+.nd b{display:block;font-family:var(--font-serif);font-weight:400;font-size:30px;margin-bottom:4px}
+.nd small{font-size:14px;color:var(--ink-muted);line-height:1.4;display:block}
+.nd.hot{background:var(--accent);color:var(--ink-inverse);border-color:var(--accent)}
+.nd.hot small{color:#2a2520}
+svg{position:absolute;left:0;top:0}
+.flows{position:absolute;left:114px;right:110px;top:1130px;z-index:2;border-top:1px solid var(--line-strong);padding-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:60px}
+.fl h4{font-family:var(--font-serif);font-weight:400;font-size:32px;margin:10px 0 16px}
+.st{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st span{font-size:15px;padding:8px 14px;border:1px solid var(--line-control);border-radius:999px;color:var(--ink)}
+.st i{font-style:normal;color:var(--accent)}
+.st span.go{background:var(--accent);color:var(--ink-inverse);border-color:var(--accent)}
+.ph{right:0;top:0;width:560px;height:620px;background-image:url(../assets/photo/meridian-main.jpg);background-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(180deg,#000 60%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(180deg,#000 60%,transparent);mask-composite:intersect;opacity:.9}
+</style></head><body>
+<span class="pg" style="z-index:5">06 / 21</span><span class="k abs" style="left:114px;top:100px">Structure and flows</span>
+<div class="ph"></div>
+<h2 class="h2">Three page types.<br><em>One main action.</em></h2>
+<p class="lead">A single-page concept became a small, deliberate site: a home with sections, one catalogue with a filter, six model pages and a 404, mirrored in Ukrainian and English.</p>
+<div class="map">
+<svg width="1700" height="420"><g stroke="#8C7A55" stroke-width="1.5" fill="none"><path d="M330 110H520"/><path d="M780 110H900"/><path d="M1140 110C1200 110 1200 40 1250 40H1300"/><path d="M1140 110H1300"/><path d="M1140 110C1200 110 1200 180 1250 180H1300"/><path d="M1140 110C1180 110 1180 300 1250 300H1300"/><path d="M1140 110C1180 110 1200 380 1250 380H1300" opacity=".0"/></g></svg>
+<div class="nd" style="left:0;top:50px;width:330px"><b>Home</b><small>Hero · Why Prestige Time · Showcase · How a consultation works · Contact</small></div>
+<div class="nd" style="left:520px;top:50px;width:260px"><b>Collection</b><small>Six cards · filter All / For him / For her</small></div>
+<div class="nd" style="left:900px;top:50px;width:240px"><b>Model page</b><small>×6 · gallery, zoom, specifications</small></div>
+<div class="nd hot" style="left:1300px;top:0;width:400px"><b>Consultation</b><small>Modal form, opened from every page</small></div>
+<div class="nd" style="left:1300px;top:140px;width:400px"><b>UA · EN</b><small>Every page mirrored, language kept on the same page</small></div>
+<div class="nd" style="left:1300px;top:260px;width:400px"><b>404</b><small>Branded, with ways back, in both languages</small></div>
+</div>
+<div class="flows">
+<div class="fl"><span class="k">Flow A · Andriy, desktop</span><h4>Knows what he wants</h4><div class="st"><span>Home showcase</span><i>→</i><span>Model page</span><i>→</i><span class="go">Consultation request</span></div></div>
+<div class="fl"><span class="k">Flow B · Maryna, smartphone</span><h4>Looking for a gift</h4><div class="st"><span>Home</span><i>→</i><span>For her</span><i>→</i><span>Card</span><i>→</i><span class="go">Consultation</span></div></div>
+<div class="fl"><span class="k">Flow C · anyone</span><h4>Wants to talk now</h4><div class="st"><span>Any page</span><i>→</i><span class="go">Consultation in the header</span></div></div>
+</div>
+</body></html>

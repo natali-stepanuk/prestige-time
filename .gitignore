@@ -18,3 +18,9 @@ references/
 
 .vercel
 .env*
+
+# Етап 9: великі проміжні файли кейсу (відтворюються скриптами scripts/case-*.mjs)
+case/shots/
+case/export/
+case/behance-upload/
+# case/assets/ уже ігнорується правилом assets/ (копії шрифтів, логотипів і фото; відтворюються з public/ і assets/)
