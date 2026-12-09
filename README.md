@@ -32,7 +32,8 @@ npm run dev
 
 Astro запускаємо тільки через ці команди: так його телеметрія вимкнена.
 
-Адреса сайту для пошукових тегів і `sitemap.xml` задається змінною середовища `SITE_URL` (з'явиться під час публікації).
+Живий сайт: https://prestige-time.vercel.app (Vercel, автоматичний деплой із гілки `main`).
+Адреса сайту для пошукових тегів і `sitemap.xml` задається змінною середовища `SITE_URL` (у Vercel задано `https://prestige-time.vercel.app`; без неї canonical, `hreflang`, Open Graph і `sitemap.xml` не створюються).
 
 ## Де що редагувати
 
