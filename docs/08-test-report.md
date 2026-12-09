@@ -370,7 +370,7 @@ Headless Edge сам підхоплював установлені в систе
 |---|---|---|
 | 16 сторінок UA і EN | №11 | усі 200; `/collection/`, `/en`, `/en/` 200; `/collection.html` → 308 на `/collection` |
 | 404 UA | №11 | код 404, `noindex`, `lang="uk"` |
-| 404 для `/en/…` | №11 | **код 404, але українська сторінка** — відкрито, потрібна англійська 404 (нова сторінка, рішення за Вами) |
+| 404 для `/en/…` | №11 | було: код 404, але українська сторінка. **Виправлено 2026-12-09** (`routes` у `vercel.json`, коміт `239870a`): `/en/xyz`, `/en/models/nope` → код 404, `lang="en"`, `noindex`, англійський текст; `/xyz` → українська 404; `/en`, `/en/`, `/collection`, `/collection/`, `/en/collection` 200; `/collection.html` і `/en/index.html` → 308 |
 | canonical, `hreflang` (uk, en, x-default), Open Graph (url, image 1200×630, locale, alt) | №12 | правильні, з реальною адресою; `og:image` відкривається (200) |
 | `sitemap.xml`, `robots.txt` | | 16 адрес без 404; `robots.txt` вказує на sitemap |
 | Favicon | №47 | три файли віддаються (200), теги на сторінках |
