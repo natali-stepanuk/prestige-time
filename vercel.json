@@ -1,3 +1,12 @@
 {
-  "cleanUrls": true
+  "routes": [
+    { "src": "^/index\\.html$", "status": 308, "headers": { "Location": "/" } },
+    { "src": "^/(.+)/index\\.html$", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "^/(.+)\\.html$", "status": 308, "headers": { "Location": "/$1" } },
+    { "handle": "filesystem" },
+    { "src": "^/en/?$", "dest": "/en/index.html" },
+    { "src": "^/(.+?)/?$", "dest": "/$1.html", "check": true },
+    { "src": "^/en(?:/.*)?$", "status": 404, "dest": "/en/404.html" },
+    { "src": "^/.*$", "status": 404, "dest": "/404.html" }
+  ]
 }
